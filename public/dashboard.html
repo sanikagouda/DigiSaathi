@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigiSaathi | Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SAFETY WARNING -->
+    <div class="safety-banner">
+        <strong data-i18n="app.safetyBannerTitle">⚠️ SIMULATION ENVIRONMENT:</strong>
+        <span data-i18n="app.safetyBanner">
+            Never enter real Bank PINs, OTPs, or Passwords.
+        </span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+            <span class="logo-icon">🌐</span>
+            <div>
+                <h1>DigiSaathi</h1>
+                <p data-i18n="app.tagline">Digital & UPI Safety Academy</p>
+            </div>
+        </div>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                data-i18n-aria-label="navigation.openMenu">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="/index.html" data-i18n="navigation.home">Home</a>
+            <a href="/dashboard.html" class="active" data-i18n="navigation.dashboard">Dashboard</a>
+            <a href="/lessons.html" data-i18n="navigation.lessons">Lessons</a>
+            <a href="/videos.html" data-i18n="navigation.videos">Videos</a>
+            <a href="/family.html" data-i18n="navigation.family">Family</a>
+            <a href="/certificate.html" data-i18n="navigation.certificate">Certificate</a>
+
+            <button type="button"
+                    data-auth-logout
+                    data-i18n="navigation.logout">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+    <!-- ACCESSIBILITY TOOLBAR -->
+    <section class="accessibility-toolbar">
+
+        <div class="toolbar-title" data-i18n="accessibility.title">
+            Accessibility Settings
+        </div>
+
+        <button id="decreaseFont" type="button">A-</button>
+        <button id="increaseFont" type="button">A+</button>
+
+        <button id="resetFont"
+                type="button"
+                data-i18n="accessibility.resetFont">
+            Reset Font
+        </button>
+
+        <button id="contrastToggle"
+                type="button"
+                data-i18n="accessibility.highContrast">
+            High Contrast
+        </button>
+
+        <button id="readAloud"
+                type="button"
+                data-i18n="accessibility.readAloud">
+            🔊 Read Aloud
+        </button>
+
+        <button id="stopReading"
+                type="button"
+                data-i18n="accessibility.stopReading">
+            ⏹ Stop
+        </button>
+
+        <button id="voiceNavigation"
+                type="button"
+                data-i18n="accessibility.voiceNavigation">
+            🎤 Voice Navigation
+        </button>
+
+        <label for="languageSelect" data-i18n="app.selectLanguage">
+            Select Language
+        </label>
+
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+
+    </section>
+
+    <!-- VOICE STATUS -->
+    <div id="voiceStatus"
+         class="voice-status"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <main id="mainContent">
+
+        <!-- WELCOME SECTION -->
+        <section class="dashboard-welcome">
+
+            <div>
+                <span class="section-label"
+                      data-i18n="dashboard.learningSpace">
+                    YOUR LEARNING SPACE
+                </span>
+
+                <h2>
+                    <span data-i18n="dashboard.welcome">Welcome,</span>
+                    <span id="userName">Learner</span>! 👋
+                </h2>
+
+                <p data-i18n="dashboard.welcomeDescription">
+                    Continue your digital learning journey.
+                    Learn, practice and stay safe online.
+                </p>
+            </div>
+
+            <div class="welcome-icon">📚</div>
+
+        </section>
+
+        <!-- DASHBOARD MESSAGE -->
+        <div id="dashboardMessage"
+             class="dashboard-message"
+             role="status"
+             aria-live="polite"
+             data-i18n="dashboard.startMessage">
+            Your digital safety journey starts here!
+        </div>
+
+        <!-- PROGRESS OVERVIEW -->
+        <section class="section-container">
+
+            <div class="section-heading">
+
+                <span class="section-label"
+                      data-i18n="dashboard.yourProgress">
+                    YOUR PROGRESS
+                </span>
+
+                <h2 data-i18n="dashboard.learningOverview">
+                    Learning Overview
+                </h2>
+
+                <p data-i18n="dashboard.progressDescription">
+                    Track your completed lessons and achievements.
+                </p>
+
+            </div>
+
+            <div class="dashboard-stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <h3 id="completedLessons">0</h3>
+
+                    <p data-i18n="dashboard.lessonsCompleted">
+                        Lessons Completed
+                    </p>
+
+                    <small>
+                        <span data-i18n="dashboard.outOf">Out of</span>
+                        <span id="totalLessons">12</span>
+                        <span data-i18n="dashboard.lessons">lessons</span>
+                    </small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <h3 id="pointsValue">0</h3>
+
+                    <p data-i18n="dashboard.totalPoints">
+                        Total Points
+                    </p>
+
+                    <small data-i18n="dashboard.earnPoints">
+                        Keep learning to earn points
+                    </small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <h3 id="masteryPercent">0%</h3>
+
+                    <p data-i18n="dashboard.learningMastery">
+                        Learning Mastery
+                    </p>
+
+                    <small data-i18n="dashboard.learningProgress">
+                        Your learning progress
+                    </small>
+                </article>
+
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-section">
+
+                <div class="progress-heading">
+                    <h3 data-i18n="dashboard.overallProgress">
+                        Overall Learning Progress
+                    </h3>
+
+                    <span id="progressText">0 / 12 completed</span>
+                </div>
+
+                <div class="progress-track"
+                     role="progressbar"
+                     aria-label="Lesson completion progress"
+                     aria-valuemin="0"
+                     aria-valuemax="12"
+                     aria-valuenow="0"
+                     id="progressBarContainer">
+
+                    <div class="progress-fill"
+                         id="progressBar"
+                         style="width: 0%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+        <section class="learning-section">
+
+            <div class="section-heading">
+
+                <span class="section-label"
+                      data-i18n="dashboard.quickAccess">
+                    QUICK ACCESS
+                </span>
+
+                <h2 data-i18n="dashboard.explore">
+                    Explore DigiSaathi
+                </h2>
+
+                <p data-i18n="dashboard.exploreDescription">
+                    Choose an activity to improve your digital skills.
+                </p>
+
+            </div>
+
+            <div class="learning-grid">
+
+                <article class="learning-card">
+                    <div class="feature-icon">📚</div>
+
+                    <h3 data-i18n="dashboard.learningLessons">
+                        Learning Lessons
+                    </h3>
+
+                    <p data-i18n="dashboard.learningLessonsDescription">
+                        Learn smartphone basics, online safety
+                        and digital services.
+                    </p>
+
+                    <a href="/lessons.html"
+                       data-i18n="dashboard.viewLessons">
+                        View Lessons →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">💳</div>
+
+                    <h3 data-i18n="dashboard.upiSimulator">
+                        UPI Simulator
+                    </h3>
+
+                    <p data-i18n="dashboard.upiDescription">
+                        Practice a fictional payment using
+                        our offline demonstration.
+                    </p>
+
+                    <a href="/upi-simulator.html"
+                       data-i18n="dashboard.startPractice">
+                        Start Practice →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">🛡️</div>
+
+                    <h3 data-i18n="dashboard.scamChecker">
+                        Scam Checker
+                    </h3>
+
+                    <p data-i18n="dashboard.scamDescription">
+                        Understand suspicious messages
+                        and common warning signs.
+                    </p>
+
+                    <a href="/scam-checker.html"
+                       data-i18n="dashboard.checkMessage">
+                        Check a Message →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">💬</div>
+
+                    <h3 data-i18n="dashboard.whatsappLab">
+                        WhatsApp Safety Lab
+                    </h3>
+
+                    <p data-i18n="dashboard.whatsappDescription">
+                        Practice identifying suspicious
+                        messages from unknown senders.
+                    </p>
+
+                    <a href="/whatsapp-lab.html"
+                       data-i18n="dashboard.startSimulation">
+                        Start Simulation →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">🎥</div>
+
+                    <h3 data-i18n="dashboard.videoTutorials">
+                        Video Tutorials
+                    </h3>
+
+                    <p data-i18n="dashboard.videoDescription">
+                        Learn digital skills through
+                        simple video tutorials.
+                    </p>
+
+                    <a href="/videos.html"
+                       data-i18n="dashboard.watchVideos">
+                        Watch Videos →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">🤖</div>
+
+                    <h3 data-i18n="dashboard.digitalAssistant">
+                        Digital Assistant
+                    </h3>
+
+                    <p data-i18n="dashboard.assistantDescription">
+                        Ask questions about UPI,
+                        online safety and cyber awareness.
+                    </p>
+
+                    <a href="/chatbot.html"
+                       data-i18n="dashboard.askQuestions">
+                        Ask Questions →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">👨‍👩‍👧</div>
+
+                    <h3 data-i18n="dashboard.familyContacts">
+                        Trusted Family Contacts
+                    </h3>
+
+                    <p data-i18n="dashboard.familyDescription">
+                        Manage trusted contacts who
+                        can help you when needed.
+                    </p>
+
+                    <a href="/family.html"
+                       data-i18n="dashboard.viewContacts">
+                        View Contacts →
+                    </a>
+                </article>
+
+                <article class="learning-card">
+                    <div class="feature-icon">🎓</div>
+
+                    <h3 data-i18n="dashboard.myCertificate">
+                        My Certificate
+                    </h3>
+
+                    <p data-i18n="dashboard.certificateDescription">
+                        View your learning achievements
+                        and certificate eligibility.
+                    </p>
+
+                    <a href="/certificate.html"
+                       data-i18n="dashboard.viewCertificate">
+                        View Certificate →
+                    </a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- BADGES -->
+        <section class="section-container">
+
+            <div class="section-heading">
+
+                <span class="section-label"
+                      data-i18n="dashboard.achievements">
+                    ACHIEVEMENTS
+                </span>
+
+                <h2 data-i18n="dashboard.learningBadges">
+                    Your Learning Badges
+                </h2>
+
+                <p data-i18n="dashboard.badgesDescription">
+                    Complete lessons and practice activities
+                    to unlock achievements.
+                </p>
+
+            </div>
+
+            <div class="badge-grid" id="badgeList">
+
+                <article class="badge-card">
+                    <div class="badge-icon">🌱</div>
+
+                    <h3 data-i18n="dashboard.digitalExplorer">
+                        Digital Explorer
+                    </h3>
+
+                    <p data-i18n="dashboard.digitalExplorerDescription">
+                        Complete your first learning lesson.
+                    </p>
+
+                    <span class="badge-status"
+                          data-i18n="dashboard.notUnlocked">
+                        Not unlocked
+                    </span>
+                </article>
+
+                <article class="badge-card">
+                    <div class="badge-icon">💳</div>
+
+                    <h3 data-i18n="dashboard.safeUPI">
+                        Safe UPI Practitioner
+                    </h3>
+
+                    <p data-i18n="dashboard.safeUPIDescription">
+                        Complete the UPI safety lesson.
+                    </p>
+
+                    <span class="badge-status"
+                          data-i18n="dashboard.notUnlocked">
+                        Not unlocked
+                    </span>
+                </article>
+
+                <article class="badge-card">
+                    <div class="badge-icon">🛡️</div>
+
+                    <h3 data-i18n="dashboard.cyberGuardian">
+                        Certified Cyber Guardian
+                    </h3>
+
+                    <p data-i18n="dashboard.cyberGuardianDescription">
+                        Complete all 12 learning lessons.
+                    </p>
+
+                    <span class="badge-status"
+                          data-i18n="dashboard.notUnlocked">
+                        Not unlocked
+                    </span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="section-container">
+
+            <div class="section-heading">
+                <span class="section-label"
+                      data-i18n="dashboard.activity">
+                    ACTIVITY
+                </span>
+
+                <h2 data-i18n="dashboard.recentActivity">
+                    Recent Learning Activity
+                </h2>
+            </div>
+
+            <div class="activity-card" id="recentActivity">
+
+                <p data-i18n="dashboard.noActivity">
+                    No learning activity yet.
+                    Start your first lesson!
+                </p>
+
+                <a href="/lessons.html"
+                   class="primary-button"
+                   data-i18n="dashboard.startLearning">
+                    Start Learning
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SAFETY REMINDER -->
+        <section class="safety-section">
+
+            <div class="safety-content">
+
+                <h2 data-i18n="dashboard.staySafe">
+                    Stay Safe Online! 🔐
+                </h2>
+
+                <p data-i18n="dashboard.neverShare">
+                    Never share your UPI PIN, bank password
+                    or OTP with anyone.
+                </p>
+
+                <p>
+                    <span data-i18n="dashboard.cybercrimeHelp">
+                        For cybercrime assistance in India, call
+                    </span>
+                    <strong>1930</strong>.
+                </p>
+
+                <div class="safety-buttons">
+
+                    <a href="tel:1930"
+                       class="primary-button"
+                       data-i18n="dashboard.call1930">
+                        Call 1930
+                    </a>
+
+                    <a href="https://cybercrime.gov.in/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="secondary-button"
+                       data-i18n="dashboard.cybercrimePortal">
+                        Cyber Crime Portal
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <h2>DigiSaathi</h2>
+
+            <p data-i18n="app.tagline">
+                Learn. Practice. Stay Safe.
+            </p>
+
+            <div class="footer-links">
+                <a href="/index.html" data-i18n="navigation.home">Home</a>
+                <a href="/lessons.html" data-i18n="navigation.lessons">Lessons</a>
+                <a href="/videos.html" data-i18n="navigation.videos">Videos</a>
+                <a href="/chatbot.html" data-i18n="navigation.help">Help</a>
+            </div>
+
+            <p class="copyright"
+               data-i18n="dashboard.copyright">
+                © 2026 DigiSaathi. Educational platform.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

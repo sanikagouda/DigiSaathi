@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn UPI payment safety with the DigiSaathi offline practice simulator.">
+
+    <title>UPI Safety Simulator - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .upi-page {
+            padding-bottom: 40px;
+        }
+
+        .upi-page .simulator-card,
+        .upi-page .safety-notice,
+        .upi-page .learning-card {
+            background: var(--card-bg, #fff);
+            color: var(--text-color, #222);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .upi-page .simulator-layout,
+        .upi-page .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .upi-page input,
+        .upi-page select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .upi-page button,
+        .upi-page .btn {
+            cursor: pointer;
+        }
+
+        .upi-page button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .upi-page .wallet-balance {
+            background: #e8f5e9;
+            color: #155724;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        .upi-page .wallet-balance h2 {
+            font-size: 2rem;
+            margin: 8px 0;
+        }
+
+        .upi-page .demo-label {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #fff3cd;
+            color: #664d03;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .upi-page .shop-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .upi-page .shop-icon {
+            font-size: 2.5rem;
+        }
+
+        .upi-page .demo-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(55px, 85px));
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .upi-page .demo-keypad button {
+            min-height: 52px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            background: #f5f5f5;
+            color: #222;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .upi-page .demo-keypad button:hover {
+            background: #e0e7ff;
+        }
+
+        .upi-page .pin-warning {
+            padding: 15px;
+            border-left: 5px solid #dc3545;
+            background: #fff3f3;
+            margin: 15px 0;
+        }
+
+        .upi-page .simulator-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .upi-page .app-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 18px 0;
+            background: #e8f0fe;
+            color: #163b73;
+        }
+
+        .upi-page .app-message[data-type="error"] {
+            background: #fce8e6;
+            color: #9b1c1c;
+        }
+
+        .upi-page .app-message[data-type="success"] {
+            background: #e6f4ea;
+            color: #176b35;
+        }
+
+        .upi-page .receipt-success {
+            text-align: center;
+            padding: 20px;
+            color: #176b35;
+        }
+
+        .upi-page .receipt-success span {
+            font-size: 2.5rem;
+        }
+
+        .upi-page .receipt-details p {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .upi-page .transaction-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #ddd;
+            padding: 14px 0;
+        }
+
+        .upi-page .transaction-item p {
+            margin: 5px 0;
+        }
+
+        .upi-page .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #e6f4ea;
+            color: #176b35;
+        }
+
+        .upi-page .safety-notice li {
+            margin: 10px 0;
+        }
+
+        .upi-page .section-cta {
+            padding: 30px 0;
+        }
+
+        .upi-page .accessibility-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .upi-page .accessibility-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .upi-page .accessibility-buttons button {
+            padding: 8px 12px;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #receiptSection,
+            #receiptSection * {
+                visibility: visible;
+            }
+
+            #receiptSection {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+            }
+
+            #receiptSection button {
+                display: none;
+            }
+        }
+    </style>
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/upi.js" defer></script>
+</head>
+
+<body>
+
+<div class="safety-banner">
+    <strong data-upi="bannerTitle">SIMULATION ENVIRONMENT:</strong>
+    <span data-upi="bannerText">Never enter real Bank PINs, OTPs or passwords.</span>
+</div>
+
+<header class="main-header">
+    <div class="container header-content">
+
+        <a href="/index.html" class="logo">DigiSaathi</a>
+
+        <button id="menuToggle" class="menu-toggle" type="button"
+            aria-label="Open navigation menu">☰</button>
+
+        <nav id="navigation" class="navigation">
+            <a href="/index.html" data-upi="home">Home</a>
+            <a href="/dashboard.html" data-upi="dashboard">Dashboard</a>
+            <a href="/lessons.html" data-upi="lessons">Lessons</a>
+            <a href="/upi-simulator.html" class="active" data-upi="upiSimulator">UPI Simulator</a>
+            <a href="/scam-checker.html" data-upi="scamChecker">Scam Checker</a>
+            <a href="/videos.html" data-upi="videos">Videos</a>
+            <a href="/family.html" data-upi="family">Family</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="upi-page">
+
+    <section class="accessibility-section">
+        <div class="container">
+
+            <div class="accessibility-toolbar">
+
+                <div class="accessibility-buttons">
+                    <button id="decreaseFont" type="button">A-</button>
+                    <button id="increaseFont" type="button">A+</button>
+                    <button id="resetFont" type="button" data-upi="resetFont">Reset</button>
+                    <button id="contrastToggle" type="button" aria-pressed="false" data-upi="highContrast">High Contrast</button>
+                    <button id="readAloud" type="button" data-upi="readAloud">🔊 Read Aloud</button>
+                    <button id="stopReading" type="button" data-upi="stopReading">⏹ Stop</button>
+                    <button id="voiceNavigation" type="button" data-upi="voiceNavigation">🎤 Voice Navigation</button>
+                </div>
+
+                <div class="language-control">
+                    <label for="languageSelect" data-upi="selectLanguage">Select Language:</label>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p id="voiceStatus" class="voice-status" aria-live="polite"></p>
+
+        </div>
+    </section>
+
+    <section class="page-hero">
+        <div class="container">
+
+            <h1 data-upi="pageTitle">UPI Payment Safety Simulator</h1>
+
+            <p data-upi="heroDescription">
+                Learn how a digital payment works through a fictional practice environment.
+            </p>
+
+            <p data-upi="heroSubDescription">
+                Practise selecting an amount, using the demo keypad and understanding payment receipts.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="container">
+
+        <div class="safety-notice">
+
+            <h2 data-upi="safetyTitle">Important Safety Notice</h2>
+
+            <p data-upi="safetyDescription">
+                This is a learning simulator created by DigiSaathi.
+                It is not connected to any bank, UPI application or real payment network.
+            </p>
+
+            <ul>
+                <li data-upi="safety1">Only fictional demo money is used.</li>
+                <li data-upi="safety2">Never enter your real UPI PIN here.</li>
+                <li data-upi="safety3">Never share your actual OTP or banking password.</li>
+                <li data-upi="safety4">All practice transactions remain local to this demo.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <section class="simulator-section">
+        <div class="container">
+
+            <h2 data-upi="practiceTitle">Practice Your UPI Payment</h2>
+
+            <div class="simulator-layout">
+
+                <div class="simulator-card">
+
+                    <h3 data-upi="walletTitle">Demo Wallet</h3>
+
+                    <p data-upi="walletDescription">Fictional practice balance</p>
+
+                    <div class="wallet-balance">
+                        <span data-upi="availableBalance">Available Demo Balance</span>
+                        <h2 id="demoBalance">₹5,000.00</h2>
+                    </div>
+
+                    <div class="demo-label" data-upi="demoOnly">DEMO WALLET ONLY</div>
+
+                    <button id="resetWallet" class="btn btn-secondary" type="button"
+                        data-upi="resetWalletButton">
+                        Reset Demo Balance
+                    </button>
+
+                </div>
+
+                <div class="simulator-card">
+
+                    <h3 data-upi="shopTitle">Practice Shop</h3>
+
+                    <div class="shop-item">
+                        <div class="shop-icon">🛍️</div>
+
+                        <div>
+                            <h4 data-upi="storeName">DigiSaathi Practice Store</h4>
+                            <p data-upi="fictionalPurchase">Fictional learning purchase</p>
+                            <p><strong data-upi="practiceAmount">Practice amount: ₹100</strong></p>
+                        </div>
+                    </div>
+
+                    <p data-upi="amountDescription">
+                        Select the practice amount below. You can choose a different amount for this demonstration.
+                    </p>
+
+                    <label for="paymentAmount" data-upi="amountLabel">Payment Amount (₹)</label>
+
+                    <input type="number" id="paymentAmount" min="1" max="5000"
+                        step="1" value="100" placeholder="Enter demo amount"
+                        data-upi-placeholder="amountPlaceholder">
+
+                    <button id="payButton" class="btn btn-primary" type="button"
+                        data-upi="continuePayment">
+                        Continue to Demo Payment
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="pinSection" class="simulator-card pin-section" hidden>
+
+                <h3 data-upi="pinTitle">Demo PIN Verification</h3>
+
+                <p data-upi="pinDescription">
+                    This keypad is only for the DigiSaathi practice simulator.
+                </p>
+
+                <div class="pin-warning">
+                    <strong data-upi="pinWarning">Never enter your real UPI PIN.</strong>
+                    <p data-upi="pinInstruction">
+                        For this fictional exercise only, the simulator accepts the fixed practice PIN 1234.
+                    </p>
+                </div>
+
+                <label for="demoPin" data-upi="demoPinLabel">Demo PIN</label>
+
+                <input type="password" id="demoPin" maxlength="4"
+                    inputmode="none" autocomplete="off" readonly
+                    placeholder="Enter 4-digit demo PIN"
+                    data-upi-placeholder="pinPlaceholder">
+
+                <div id="demoKeypad" class="demo-keypad">
+
+                    <button type="button" data-key="1">1</button>
+                    <button type="button" data-key="2">2</button>
+                    <button type="button" data-key="3">3</button>
+
+                    <button type="button" data-key="4">4</button>
+                    <button type="button" data-key="5">5</button>
+                    <button type="button" data-key="6">6</button>
+
+                    <button type="button" data-key="7">7</button>
+                    <button type="button" data-key="8">8</button>
+                    <button type="button" data-key="9">9</button>
+
+                    <button type="button" data-action="clear" data-upi="clear">Clear</button>
+                    <button type="button" data-key="0">0</button>
+                    <button type="button" data-action="backspace" aria-label="Backspace">⌫</button>
+
+                </div>
+
+                <div class="simulator-actions">
+
+                    <button id="confirmPayment" class="btn btn-primary"
+                        type="button" data-upi="confirmPayment">
+                        Confirm Demo Payment
+                    </button>
+
+                    <button id="cancelPayment" class="btn btn-secondary"
+                        type="button" data-upi="cancel">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="upiMessage" class="app-message-area"
+                role="status" aria-live="polite" hidden></div>
+
+            <div id="receiptSection" class="simulator-card receipt-section" hidden>
+
+                <h3 data-upi="receiptTitle">Demo Payment Receipt</h3>
+
+                <div class="receipt-success">
+                    <span>✓</span>
+                    <h2 data-upi="paymentSuccess">Practice Payment Successful</h2>
+                </div>
+
+                <div class="receipt-details">
+
+                    <p><strong data-upi="transactionType">Transaction Type:</strong>
+                        <span data-upi="demoTransaction">Demo transaction</span>
+                    </p>
+
+                    <p><strong data-upi="storeLabel">Store:</strong>
+                        <span data-upi="storeName">DigiSaathi Practice Store</span>
+                    </p>
+
+                    <p><strong data-upi="amountLabel">Amount:</strong>
+                        <span id="receiptAmount">₹0.00</span>
+                    </p>
+
+                    <p><strong data-upi="remainingBalance">Remaining Demo Balance:</strong>
+                        <span id="receiptBalance">₹0.00</span>
+                    </p>
+
+                    <p><strong data-upi="transactionId">Transaction ID:</strong>
+                        <span id="receiptTransactionId">-</span>
+                    </p>
+
+                    <p><strong data-upi="paymentStatus">Payment Status:</strong>
+                        <span data-upi="simulationCompleted">Completed in simulation</span>
+                    </p>
+
+                </div>
+
+                <button id="printReceipt" class="btn btn-secondary"
+                    type="button" data-upi="printReceipt">
+                    Print Receipt
+                </button>
+
+                <button id="newPayment" class="btn btn-primary"
+                    type="button" data-upi="newPayment">
+                    Practise Another Payment
+                </button>
+
+            </div>
+
+            <div class="simulator-card">
+
+                <h3 data-upi="historyTitle">Practice Transaction History</h3>
+
+                <p data-upi="historyDescription">
+                    This section shows transactions made in the current demo session.
+                </p>
+
+                <div id="transactionHistory" class="transaction-history">
+                    <p id="emptyHistory" data-upi="emptyHistory">
+                        No practice transactions yet.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="safety-section">
+        <div class="container">
+
+            <h2 data-upi="tipsTitle">Important UPI Safety Tips</h2>
+
+            <div class="learning-grid">
+
+                <article class="learning-card">
+                    <h3 data-upi="tip1Title">1. Protect Your UPI PIN</h3>
+                    <p data-upi="tip1Description">
+                        Never share your UPI PIN with anyone. A genuine bank representative will not ask you to reveal it.
+                    </p>
+                </article>
+
+                <article class="learning-card">
+                    <h3 data-upi="tip2Title">2. Understand QR Codes</h3>
+                    <p data-upi="tip2Description">
+                        Scanning a QR code to make a payment is different from receiving money. Check the details before approving.
+                    </p>
+                </article>
+
+                <article class="learning-card">
+                    <h3 data-upi="tip3Title">3. Check Payment Requests</h3>
+                    <p data-upi="tip3Description">
+                        Do not approve an unexpected payment request. Verify who sent it and why.
+                    </p>
+                </article>
+
+                <article class="learning-card">
+                    <h3 data-upi="tip4Title">4. Verify Every Transaction</h3>
+                    <p data-upi="tip4Description">
+                        Check the recipient and amount carefully before approving a real payment.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-cta">
+        <div class="container">
+
+            <h2 data-upi="continueTitle">Continue Your Digital Safety Journey</h2>
+
+            <a href="/lessons.html" class="btn btn-primary" data-upi="backLessons">
+                Back to Lessons
+            </a>
+
+            <a href="/scam-checker.html" class="btn btn-secondary" data-upi="tryScamChecker">
+                Try Scam Checker
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="main-footer">
+    <div class="container">
+        <h3>DigiSaathi</h3>
+        <p data-upi="footerTagline">Learn Digital Skills. Stay Safe. Stay Connected.</p>
+        <p data-upi="copyright">© 2026 DigiSaathi Digital Literacy Academy.</p>
+    </div>
+</footer>
+
+</body>
+</html>

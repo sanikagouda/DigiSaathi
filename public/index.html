@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigiSaathi | Digital Safety Academy</title>
+
+    <meta name="description"
+        content="DigiSaathi helps beginners and senior citizens learn digital skills and online safety.">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- PERMANENT SAFETY WARNING -->
+    <div class="safety-banner">
+        <span data-i18n="app.safetyBannerTitle">⚠️ SIMULATION ENVIRONMENT:</span>
+        <span data-i18n="app.safetyBanner">
+            Never enter real Bank PINs, OTPs, or Passwords.
+        </span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+            <span class="logo-icon">🌐</span>
+
+            <div>
+                <h1>DigiSaathi</h1>
+                <p data-i18n="app.tagline">Digital & UPI Safety Academy</p>
+            </div>
+        </div>
+
+        <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            data-i18n-aria-label="navigation.openMenu">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="/index.html" class="active"
+                data-i18n="navigation.home">Home</a>
+
+            <a href="/login.html"
+                data-i18n="navigation.login">Login</a>
+
+            <a href="/register.html"
+                data-i18n="navigation.register">Register</a>
+
+            <a href="/lessons.html"
+                data-i18n="navigation.lessons">Lessons</a>
+
+            <a href="/videos.html"
+                data-i18n="navigation.videos">Videos</a>
+
+            <a href="/chatbot.html"
+                data-i18n="navigation.help">Help</a>
+
+        </nav>
+
+    </header>
+
+    <!-- ACCESSIBILITY TOOLBAR -->
+    <section class="accessibility-toolbar">
+
+        <div class="toolbar-title"
+            data-i18n="accessibility.title">
+            Accessibility Settings
+        </div>
+
+        <button id="decreaseFont" type="button"
+            aria-label="Decrease font size"
+            data-i18n-aria-label="accessibility.decreaseFont">
+            A-
+        </button>
+
+        <button id="increaseFont" type="button"
+            aria-label="Increase font size"
+            data-i18n-aria-label="accessibility.increaseFont">
+            A+
+        </button>
+
+        <button id="resetFont" type="button"
+            data-i18n="accessibility.resetFont">
+            Reset Font
+        </button>
+
+        <button id="contrastToggle" type="button"
+            data-i18n="accessibility.highContrast">
+            High Contrast
+        </button>
+
+        <button id="readAloud" type="button"
+            data-i18n="accessibility.readAloud">
+            🔊 Read Aloud
+        </button>
+
+        <button id="stopReading" type="button"
+            data-i18n="accessibility.stopReading">
+            ⏹ Stop
+        </button>
+
+        <button id="voiceNavigation" type="button"
+            data-i18n="accessibility.voiceNavigation">
+            🎤 Voice Navigation
+        </button>
+
+    </section>
+
+    <!-- LANGUAGE SELECTION -->
+    <section class="language-section">
+
+        <label for="languageSelect"
+            data-i18n="app.selectLanguage">
+            Select Language:
+        </label>
+
+        <select id="languageSelect">
+
+            <option value="en">English</option>
+
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+
+            <option value="hi">हिन्दी (Hindi)</option>
+
+        </select>
+
+    </section>
+
+    <main id="mainContent">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <span class="welcome-label"
+                    data-i18n="home.welcome">
+                    Welcome to DigiSaathi
+                </span>
+
+                <h2 id="heroTitle"
+                    data-i18n="home.heroTitle">
+                    Your Digital Journey Starts Here!
+                </h2>
+
+                <p id="heroDescription"
+                    data-i18n="home.heroDescription">
+                    Learn smartphones, online payments, digital services
+                    and cyber safety in a simple and friendly way.
+                    Build your confidence with interactive lessons and
+                    safe practice activities.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/register.html"
+                        class="primary-button"
+                        data-i18n="home.getStarted">
+                        Get Started
+                    </a>
+
+                    <a href="/login.html"
+                        class="secondary-button"
+                        data-i18n="navigation.login">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-illustration">
+
+                <div class="hero-circle">
+                    📱
+                </div>
+
+                <h3 data-i18n="home.heroSlogan">
+                    Learn. Practice. Stay Safe.
+                </h3>
+
+                <p data-i18n="home.heroTagline">
+                    Digital knowledge for everyone.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="section-container">
+
+            <div class="section-heading">
+
+                <span class="section-label"
+                    data-i18n="home.aboutLabel">
+                    ABOUT US
+                </span>
+
+                <h2 data-i18n="home.aboutTitle">
+                    What is DigiSaathi?
+                </h2>
+
+                <p data-i18n="home.aboutDescription">
+                    DigiSaathi is a digital literacy and online safety
+                    learning platform designed especially for beginners
+                    and senior citizens.
+                </p>
+
+            </div>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <div class="feature-icon">📱</div>
+
+                    <h3 data-i18n="home.digitalSkillsTitle">
+                        Learn Digital Skills
+                    </h3>
+
+                    <p data-i18n="home.digitalSkillsDescription">
+                        Learn how to use smartphones, applications
+                        and essential digital services.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="feature-icon">🔐</div>
+
+                    <h3 data-i18n="home.protectionTitle">
+                        Stay Protected
+                    </h3>
+
+                    <p data-i18n="home.protectionDescription">
+                        Understand online scams, suspicious links,
+                        fake messages and password safety.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="feature-icon">💳</div>
+
+                    <h3 data-i18n="home.upiPracticeTitle">
+                        Practice UPI Safely
+                    </h3>
+
+                    <p data-i18n="home.upiPracticeDescription">
+                        Understand digital payments using a fictional
+                        offline practice simulator.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING FEATURES -->
+        <section class="learning-section">
+
+            <div class="section-heading">
+
+                <span class="section-label"
+                    data-i18n="home.exploreLabel">
+                    EXPLORE
+                </span>
+
+                <h2 data-i18n="home.learningTitle">
+                    What Can You Learn?
+                </h2>
+
+                <p data-i18n="home.learningDescription">
+                    Explore our learning activities and develop
+                    confidence in using digital technology.
+                </p>
+
+            </div>
+
+            <div class="learning-grid">
+
+                <article class="learning-card">
+
+                    <div class="feature-icon">📖</div>
+
+                    <h3 data-i18n="home.interactiveLessonsTitle">
+                        Interactive Lessons
+                    </h3>
+
+                    <p data-i18n="home.interactiveLessonsDescription">
+                        Learn important digital skills through
+                        easy explanations and quizzes.
+                    </p>
+
+                    <a href="/lessons.html"
+                        data-i18n="home.exploreLessons">
+                        Explore Lessons →
+                    </a>
+
+                </article>
+
+                <article class="learning-card">
+
+                    <div class="feature-icon">💰</div>
+
+                    <h3 data-i18n="home.upiTitle">
+                        UPI Practice
+                    </h3>
+
+                    <p data-i18n="home.upiDescription">
+                        Understand how digital payments work
+                        through a safe demonstration.
+                    </p>
+
+                    <a href="/upi-simulator.html"
+                        data-i18n="home.practiceUPI">
+                        Practice UPI →
+                    </a>
+
+                </article>
+
+                <article class="learning-card">
+
+                    <div class="feature-icon">🛡️</div>
+
+                    <h3 data-i18n="home.scamCheckerTitle">
+                        Scam Checker
+                    </h3>
+
+                    <p data-i18n="home.scamCheckerDescription">
+                        Learn to recognize suspicious messages
+                        and common online fraud warning signs.
+                    </p>
+
+                    <a href="/scam-checker.html"
+                        data-i18n="home.checkMessages">
+                        Check Messages →
+                    </a>
+
+                </article>
+
+                <article class="learning-card">
+
+                    <div class="feature-icon">💬</div>
+
+                    <h3 data-i18n="home.whatsappTitle">
+                        WhatsApp Safety
+                    </h3>
+
+                    <p data-i18n="home.whatsappDescription">
+                        Practice identifying unknown senders,
+                        suspicious messages and fake offers.
+                    </p>
+
+                    <a href="/whatsapp-lab.html"
+                        data-i18n="home.startPractice">
+                        Start Practice →
+                    </a>
+
+                </article>
+
+                <article class="learning-card">
+
+                    <div class="feature-icon">🎥</div>
+
+                    <h3 data-i18n="home.videoTitle">
+                        Video Tutorials
+                    </h3>
+
+                    <p data-i18n="home.videoDescription">
+                        Find helpful learning videos in
+                        English, Kannada and Hindi.
+                    </p>
+
+                    <a href="/videos.html"
+                        data-i18n="home.watchVideos">
+                        Watch Videos →
+                    </a>
+
+                </article>
+
+                <article class="learning-card">
+
+                    <div class="feature-icon">🤖</div>
+
+                    <h3 data-i18n="home.assistantTitle">
+                        Digital Assistant
+                    </h3>
+
+                    <p data-i18n="home.assistantDescription">
+                        Ask questions and receive simple
+                        explanations about digital safety.
+                    </p>
+
+                    <a href="/chatbot.html"
+                        data-i18n="home.askAssistant">
+                        Ask Assistant →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ACCESSIBILITY FEATURES -->
+        <section class="section-container">
+
+            <div class="section-heading">
+
+                <span class="section-label"
+                    data-i18n="home.accessibilityLabel">
+                    ACCESSIBILITY
+                </span>
+
+                <h2 data-i18n="home.accessibilityTitle">
+                    Designed for Everyone
+                </h2>
+
+                <p data-i18n="home.accessibilityDescription">
+                    Use the website comfortably with simple
+                    accessibility features.
+                </p>
+
+            </div>
+
+            <div class="accessibility-grid">
+
+                <div class="accessibility-card">
+                    <span>🔠</span>
+                    <h3 data-i18n="home.adjustableTextTitle">
+                        Adjustable Text
+                    </h3>
+                    <p data-i18n="home.adjustableTextDescription">
+                        Increase or decrease font size.
+                    </p>
+                </div>
+
+                <div class="accessibility-card">
+                    <span>🎙️</span>
+                    <h3 data-i18n="home.voiceAssistanceTitle">
+                        Voice Assistance
+                    </h3>
+                    <p data-i18n="home.voiceAssistanceDescription">
+                        Listen to the website and navigate by voice.
+                    </p>
+                </div>
+
+                <div class="accessibility-card">
+                    <span>🌍</span>
+                    <h3 data-i18n="home.multipleLanguagesTitle">
+                        Multiple Languages
+                    </h3>
+                    <p data-i18n="home.multipleLanguagesDescription">
+                        Learn in English, Kannada or Hindi.
+                    </p>
+                </div>
+
+                <div class="accessibility-card">
+                    <span>🌓</span>
+                    <h3 data-i18n="home.highContrastTitle">
+                        High Contrast
+                    </h3>
+                    <p data-i18n="home.highContrastDescription">
+                        Switch to a high-contrast display.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SAFETY INFORMATION -->
+        <section class="safety-section">
+
+            <div class="safety-content">
+
+                <h2 data-i18n="home.safetyTitle">
+                    Remember: Your Safety Comes First!
+                </h2>
+
+                <p data-i18n="home.safetyDescription">
+                    Never share your UPI PIN, bank password or OTP
+                    with anyone. A genuine payment does not require
+                    you to reveal your secret PIN to another person.
+                </p>
+
+                <p>
+                    <span data-i18n="home.cybercrimeHelp">
+                        For cybercrime assistance in India, call
+                    </span>
+                    <strong>1930</strong>
+                    <span data-i18n="home.orVisit">
+                        or visit the official
+                    </span>
+                    <a href="https://cybercrime.gov.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="home.cybercrimePortal">
+                        National Cyber Crime Reporting Portal
+                    </a>.
+                </p>
+
+                <div class="safety-buttons">
+
+                    <a href="tel:1930"
+                        class="primary-button"
+                        data-i18n="home.call1930">
+                        Call 1930
+                    </a>
+
+                    <a href="tel:112"
+                        class="secondary-button"
+                        data-i18n="home.emergency112">
+                        Emergency 112
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <h2 data-i18n="home.ctaTitle">
+                Start Learning Today!
+            </h2>
+
+            <p data-i18n="home.ctaDescription">
+                Take your first step towards digital confidence
+                and safer online activities.
+            </p>
+
+            <a href="/register.html"
+                class="primary-button"
+                data-i18n="home.createAccount">
+                Create Your Account
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <h2>DigiSaathi</h2>
+
+            <p data-i18n="home.footerDescription">
+                Empowering everyone with digital knowledge
+                and online safety awareness.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="/index.html"
+                    data-i18n="navigation.home">Home</a>
+
+                <a href="/lessons.html"
+                    data-i18n="navigation.lessons">Lessons</a>
+
+                <a href="/videos.html"
+                    data-i18n="navigation.videos">Videos</a>
+
+                <a href="/chatbot.html"
+                    data-i18n="navigation.help">Help</a>
+
+            </div>
+
+            <p class="copyright"
+                data-i18n="home.copyright">
+                © 2026 DigiSaathi. Educational platform.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- VOICE NAVIGATION MESSAGE -->
+    <div id="voiceStatus"
+        class="voice-status"
+        role="status"
+        aria-live="polite">
+    </div>
+
+</body>
+
+</html>

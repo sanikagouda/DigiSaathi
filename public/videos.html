@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Tutorials - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/videos.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Safety Warning -->
+    <div class="safety-banner">
+        <strong data-video-i18n="safetyTitle">
+            SIMULATION ENVIRONMENT:
+        </strong>
+        <span data-video-i18n="safetyText">
+            Never enter real Bank PINs, OTPs, or Passwords.
+        </span>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">
+                DigiSaathi
+            </a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+
+                <a href="/index.html" data-video-i18n="home">
+                    Home
+                </a>
+
+                <a href="/dashboard.html" data-video-i18n="dashboard">
+                    Dashboard
+                </a>
+
+                <a href="/lessons.html" data-video-i18n="lessons">
+                    Lessons
+                </a>
+
+                <a href="/upi-simulator.html" data-video-i18n="upi">
+                    UPI Simulator
+                </a>
+
+                <a href="/scam-checker.html" data-video-i18n="scam">
+                    Scam Checker
+                </a>
+
+                <a href="/whatsapp-lab.html" data-video-i18n="whatsapp">
+                    WhatsApp Lab
+                </a>
+
+                <a href="/videos.html"
+                   class="active"
+                   data-video-i18n="videos">
+                    Videos
+                </a>
+
+                <a href="/family.html" data-video-i18n="family">
+                    Family
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Accessibility Toolbar -->
+        <section class="accessibility-section">
+
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button">
+                            A-
+                        </button>
+
+                        <button id="increaseFont" type="button">
+                            A+
+                        </button>
+
+                        <button id="resetFont"
+                                type="button"
+                                data-video-i18n="reset">
+                            Reset
+                        </button>
+
+                        <button id="contrastToggle"
+                                type="button"
+                                aria-pressed="false"
+                                data-video-i18n="contrast">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+
+                        <label for="languageSelect"
+                               data-video-i18n="selectLanguage">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+
+                            <option value="en">English</option>
+
+                            <option value="kn">ಕನ್ನಡ</option>
+
+                            <option value="hi">हिन्दी</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p id="voiceStatus"
+                   class="voice-status"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero">
+
+            <div class="container">
+
+                <h1 data-video-i18n="pageTitle">
+                    Digital Learning Video Library
+                </h1>
+
+                <p data-video-i18n="intro">
+                    Learn digital technology through simple video tutorials.
+                </p>
+
+                <p data-video-i18n="intro2">
+                    Choose a topic and watch a tutorial in your preferred language.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Language Information -->
+        <section class="language-info">
+
+            <div class="container">
+
+                <div class="safety-notice">
+
+                    <h2 data-video-i18n="languageTitle">
+                        Learn in Your Preferred Language
+                    </h2>
+
+                    <p data-video-i18n="languageDescription">
+                        DigiSaathi supports English, Kannada and Hindi
+                        to make digital learning easier.
+                    </p>
+
+                    <p data-video-i18n="externalNotice">
+                        Video links open YouTube in a new tab.
+                        Check the publisher before following instructions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Video Library -->
+        <section class="videos-section">
+
+            <div class="container">
+
+                <h2 data-video-i18n="exploreTitle">
+                    Explore Video Tutorials
+                </h2>
+
+                <p data-video-i18n="exploreDescription">
+                    Choose a language for each topic.
+                </p>
+
+                <!-- JavaScript generates all 8 video cards here -->
+                <div class="video-grid" id="videoGrid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Safe Viewing Tips -->
+        <section class="safety-section">
+
+            <div class="container">
+
+                <h2 data-video-i18n="tipsTitle">
+                    Tips for Watching Tutorials Safely
+                </h2>
+
+                <!-- JavaScript generates translated safety tips -->
+                <ul id="videoSafetyTips"></ul>
+
+            </div>
+
+        </section>
+
+        <!-- Official Learning Resources -->
+        <section class="resources-section">
+
+            <div class="container">
+
+                <div class="safety-notice">
+
+                    <h2 data-video-i18n="resourcesTitle">
+                        Useful Official Learning Resources
+                    </h2>
+
+                    <p>
+                        <a
+                            href="https://www.digilocker.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-video-i18n="digilocker">
+                            DigiLocker Official Website
+                        </a>
+                    </p>
+
+                    <p>
+                        <a
+                            href="https://www.cybercrime.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-video-i18n="cyberPortal">
+                            National Cyber Crime Reporting Portal
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Keep Learning -->
+        <section class="section-cta">
+
+            <div class="container">
+
+                <h2 data-video-i18n="keepLearning">
+                    Keep Learning!
+                </h2>
+
+                <p data-video-i18n="keepLearningText">
+                    Watch, practise and improve your digital knowledge
+                    at your own pace.
+                </p>
+
+                <a
+                    href="/lessons.html"
+                    class="btn btn-primary"
+                    data-video-i18n="exploreLessons">
+                    Explore Lessons
+                </a>
+
+                <a
+                    href="/dashboard.html"
+                    class="btn btn-secondary"
+                    data-video-i18n="dashboardButton">
+                    Go to Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p data-video-i18n="tagline">
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p data-video-i18n="copyright">
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

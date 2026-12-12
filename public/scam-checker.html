@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scam Checker - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/scam.js" defer></script>
+    <script src="/js/scam-page-i18n.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Permanent safety warning -->
+    <div class="safety-banner">
+        <strong>SIMULATION ENVIRONMENT:</strong>
+        Never enter real Bank PINs, OTPs, or Passwords.
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">
+                DigiSaathi
+            </a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+
+                <a href="/index.html">Home</a>
+
+                <a href="/dashboard.html">Dashboard</a>
+
+                <a href="/lessons.html">Lessons</a>
+
+                <a href="/upi-simulator.html">UPI Simulator</a>
+
+                <a href="/scam-checker.html" class="active">
+                    Scam Checker
+                </a>
+
+                <a href="/videos.html">Videos</a>
+
+                <a href="/family.html">Family</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Accessibility toolbar -->
+        <section class="accessibility-section">
+
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button">
+                            A-
+                        </button>
+
+                        <button id="increaseFont" type="button">
+                            A+
+                        </button>
+
+                        <button id="resetFont" type="button">
+                            Reset
+                        </button>
+
+                        <button
+                            id="contrastToggle"
+                            type="button"
+                            aria-pressed="false">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+
+                        <label for="languageSelect">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+
+                            <option value="en">English</option>
+
+                            <option value="kn">ಕನ್ನಡ</option>
+
+                            <option value="hi">हिन्दी</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="voiceStatus"
+                    class="voice-status"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero">
+
+            <div class="container">
+
+                <h1>Online Scam Detection Checker</h1>
+
+                <p>
+                    Learn how to recognise suspicious messages
+                    and protect yourself from online fraud.
+                </p>
+
+                <p>
+                    Paste a fictional or non-sensitive message
+                    below to understand possible warning signs.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Safety notice -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Protect Your Personal Information</h2>
+
+                <p>
+                    Do not paste real OTPs, passwords, UPI PINs,
+                    bank account details, Aadhaar numbers,
+                    phone numbers or other private information.
+                </p>
+
+                <p>
+                    This checker uses a simple educational
+                    keyword-based analysis. It cannot guarantee
+                    whether a message is genuine or fraudulent.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Scam checker -->
+        <section class="scam-checker-section">
+
+            <div class="container">
+
+                <div class="scam-checker-card">
+
+                    <h2>Check a Suspicious Message</h2>
+
+                    <p>
+                        Enter an example message to learn
+                        about its possible warning signs.
+                    </p>
+
+                    <form id="scamCheckerForm">
+
+                        <label for="messageInput">
+                            Enter Example Message
+                        </label>
+
+                        <textarea
+                            id="messageInput"
+                            name="message"
+                            rows="7"
+                            maxlength="2000"
+                            placeholder="Example: Congratulations! You won a lottery prize. Click this suspicious link immediately."
+                            required></textarea>
+
+                        <p class="small-text">
+                            Maximum 2000 characters.
+                            Do not enter private information.
+                        </p>
+
+                        <div class="checker-actions">
+
+                            <button
+                                type="submit"
+                                id="checkMessageButton"
+                                class="btn btn-primary">
+                                Check Message
+                            </button>
+
+                            <button
+                                type="button"
+                                id="clearMessageButton"
+                                class="btn btn-secondary">
+                                Clear
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- Sample messages -->
+                    <div class="sample-messages">
+
+                        <h3>Try These Practice Examples</h3>
+
+                        <p>
+                            Select an example to understand
+                            common warning signs.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="sample-message"
+                            data-sample="Congratulations! You won a lottery prize. Pay a processing fee immediately to claim your reward.">
+
+                            🎁 Fake Lottery Message
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-message"
+                            data-sample="URGENT: Your bank KYC is suspended. Click this unfamiliar link immediately to avoid account blocking.">
+
+                            🏦 Fake Bank KYC Alert
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-message"
+                            data-sample="Your electricity connection will be disconnected today. Contact this unknown number immediately to prevent disconnection.">
+
+                            ⚡ Fake Electricity Alert
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sample-message"
+                            data-sample="Forward this message to ten people immediately to receive a free gift.">
+
+                            📩 Suspicious Forwarded Message
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Results -->
+                <div
+                    id="scamResult"
+                    class="scam-result-card"
+                    hidden
+                    aria-live="polite">
+
+                    <h2>Message Analysis</h2>
+
+                    <div
+                        id="riskIndicator"
+                        class="risk-indicator">
+
+                        <span id="riskIcon">⚠️</span>
+
+                        <h3 id="riskLevel">
+                            Risk not checked
+                        </h3>
+
+                    </div>
+
+                    <p id="riskDescription"></p>
+
+                    <h3>Possible Warning Signs</h3>
+
+                    <ul id="warningList">
+                    </ul>
+
+                    <h3>Recommended Safety Actions</h3>
+
+                    <ul id="safetyAdvice">
+                    </ul>
+
+                    <p class="small-text">
+                        This is an educational assessment,
+                        not a verified fraud investigation.
+                    </p>
+
+                </div>
+
+                <!-- Message area -->
+                <div
+                    id="scamMessage"
+                    class="app-message-area"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Scam awareness -->
+        <section class="safety-section">
+
+            <div class="container">
+
+                <h2>Common Online Scam Warning Signs</h2>
+
+                <div class="learning-grid">
+
+                    <article class="learning-card">
+
+                        <h3>🎁 Unexpected Prizes</h3>
+
+                        <p>
+                            Be careful when an unknown person
+                            claims you have won a lottery
+                            or a valuable prize.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>🔐 Requests for OTP or PIN</h3>
+
+                        <p>
+                            Never share an OTP, UPI PIN
+                            or password with another person.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>🔗 Unknown Links</h3>
+
+                        <p>
+                            Avoid opening unfamiliar links
+                            received through SMS, email
+                            or messaging applications.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>⏰ Urgent Threats</h3>
+
+                        <p>
+                            Messages threatening immediate
+                            account blocking or service
+                            disconnection may be suspicious.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Reporting -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Where to Report Cybercrime in India</h2>
+
+                <p>
+                    If you suspect financial cybercrime,
+                    inform a trusted adult or family member
+                    and contact the appropriate official service.
+                </p>
+
+                <p>
+                    <strong>Cyber financial fraud helpline:</strong>
+                    <a href="tel:1930">1930</a>
+                </p>
+
+                <p>
+                    <strong>Emergency helpline:</strong>
+                    <a href="tel:112">112</a>
+                </p>
+
+                <p>
+                    <a
+                        href="https://cybercrime.gov.in/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        National Cyber Crime Reporting Portal
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom navigation -->
+        <section class="section-cta">
+
+            <div class="container">
+
+                <h2>Stay Alert. Stay Safe.</h2>
+
+                <p>
+                    Learning to identify warning signs
+                    is an important step towards digital safety.
+                </p>
+
+                <a
+                    href="/lessons.html"
+                    class="btn btn-primary">
+                    Back to Lessons
+                </a>
+
+                <a
+                    href="/whatsapp-lab.html"
+                    class="btn btn-secondary">
+                    Try WhatsApp Safety Lab
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p>
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p>
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

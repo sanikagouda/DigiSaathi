@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n-document-title="auth.loginTitle">Login - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="/" data-i18n="app.name">DigiSaathi</a>
+
+        <nav>
+            <a href="/" data-i18n="navigation.home">Home</a>
+            <a href="/register.html" data-i18n="navigation.register">Register</a>
+        </nav>
+
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </header>
+
+    <div class="safety-banner" role="alert">
+        <span data-i18n="app.safetyBanner">
+            SIMULATION ENVIRONMENT: Never enter real Bank PINs, OTPs, or Passwords.
+        </span>
+    </div>
+
+    <main class="container auth-container">
+        <section class="card auth-card">
+
+            <h1 data-i18n="auth.loginTitle">Welcome Back!</h1>
+
+            <p data-i18n="auth.loginDescription">
+                Login to continue your digital learning journey.
+            </p>
+
+            <div
+                id="loginMessage"
+                class="app-message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username" data-i18n="auth.username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        data-i18n-placeholder="auth.username"
+                        placeholder="Username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="auth.password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        data-i18n-placeholder="auth.enterPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="btn btn-primary"
+                    data-i18n="auth.loginButton">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                <span data-i18n="auth.noAccount">
+                    Don't have an account?
+                </span>
+
+                <a href="/register.html" data-i18n="auth.createAccount">
+                    Create an account
+                </a>
+            </p>
+
+            <p>
+                <a href="/" data-i18n="navigation.home">
+                    Back to Home
+                </a>
+            </p>
+
+        </section>
+    </main>
+</body>
+</html>

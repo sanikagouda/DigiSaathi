@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Literacy Certificate - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/certificate.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Permanent safety warning -->
+    <div class="safety-banner no-print" id="safetyBanner">
+        <strong data-i18n="safetyTitle">SIMULATION ENVIRONMENT:</strong>
+        <span data-i18n="safetyText">
+            Never enter real Bank PINs, OTPs, or Passwords.
+        </span>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header no-print">
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">DigiSaathi</a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+                <a href="/index.html" data-i18n="navHome">Home</a>
+                <a href="/dashboard.html" data-i18n="navDashboard">Dashboard</a>
+                <a href="/lessons.html" data-i18n="navLessons">Lessons</a>
+                <a href="/upi-simulator.html" data-i18n="navUPI">UPI Simulator</a>
+                <a href="/scam-checker.html" data-i18n="navScam">Scam Checker</a>
+                <a href="/videos.html" data-i18n="navVideos">Videos</a>
+                <a href="/chatbot.html" data-i18n="navAssistant">Help Assistant</a>
+                <a href="/family.html" data-i18n="navFamily">Family</a>
+                <a href="/certificate.html" class="active" data-i18n="navCertificate">Certificate</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Accessibility toolbar -->
+        <section class="accessibility-section no-print">
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button">A-</button>
+                        <button id="increaseFont" type="button">A+</button>
+
+                        <button id="resetFont" type="button" data-i18n="reset">
+                            Reset
+                        </button>
+
+                        <button
+                            id="contrastToggle"
+                            type="button"
+                            aria-pressed="false"
+                            data-i18n="highContrast">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button" data-i18n="readAloud">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button" data-i18n="stop">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button" data-i18n="voiceNavigation">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+
+                        <label for="languageSelect" data-i18n="selectLanguage">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="kn">ಕನ್ನಡ</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p id="voiceStatus" class="voice-status" aria-live="polite"></p>
+
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero no-print">
+            <div class="container">
+
+                <h1 data-i18n="heroTitle">
+                    Your Digital Learning Achievement
+                </h1>
+
+                <p data-i18n="heroDescription">
+                    Complete your lessons, improve your digital safety
+                    knowledge and celebrate your learning progress.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Certificate information -->
+        <section class="certificate-section">
+            <div class="container">
+
+                <!-- Progress information -->
+                <div class="certificate-progress no-print">
+
+                    <h2 data-i18n="progressTitle">Your Learning Progress</h2>
+
+                    <div class="progress-summary">
+
+                        <div class="progress-card">
+                            <h3 id="certificateLessons">0 / 12</h3>
+                            <p data-i18n="completedLessons">Completed Lessons</p>
+                        </div>
+
+                        <div class="progress-card">
+                            <h3 id="certificateMastery">0%</h3>
+                            <p data-i18n="masteryPercentage">Mastery Percentage</p>
+                        </div>
+
+                        <div class="progress-card">
+                            <h3 id="certificatePoints">0</h3>
+                            <p data-i18n="totalPoints">Total Points</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Certificate -->
+                <div id="certificate" class="certificate-card">
+
+                    <div class="certificate-border">
+
+                        <div class="certificate-top">
+
+                            <div class="certificate-logo">🎓</div>
+
+                            <h2>DigiSaathi</h2>
+
+                            <p data-i18n="academyName">
+                                DIGITAL LITERACY ACADEMY
+                            </p>
+
+                        </div>
+
+                        <div class="certificate-content">
+
+                            <h1 data-i18n="certificateTitle">
+                                Certificate of Achievement
+                            </h1>
+
+                            <p class="certificate-intro" data-i18n="presentedTo">
+                                This certificate is presented to
+                            </p>
+
+                            <h2
+                                id="certificateUserName"
+                                class="certificate-user-name">
+                                Learner Name
+                            </h2>
+
+                            <div class="certificate-divider"></div>
+
+                            <p class="certificate-description" data-i18n="certificateDescription">
+                                In recognition of learning and practising
+                                important digital literacy and online safety
+                                skills through the DigiSaathi educational platform.
+                            </p>
+
+                            <div class="certificate-statistics">
+
+                                <div>
+                                    <strong id="certificateCompletedCount">0 / 12</strong>
+                                    <span data-i18n="lessonsCompleted">Lessons Completed</span>
+                                </div>
+
+                                <div>
+                                    <strong id="certificateFinalMastery">0%</strong>
+                                    <span data-i18n="masteryAchieved">Mastery Achieved</span>
+                                </div>
+
+                            </div>
+
+                            <p class="certificate-date">
+                                <span data-i18n="dateOfIssue">Date of Issue:</span>
+                                <strong id="certificateDate">-</strong>
+                            </p>
+
+                        </div>
+
+                        <div class="certificate-footer">
+
+                            <div class="certificate-signature">
+                                <div class="signature-line"></div>
+                                <p data-i18n="learningPlatform">DigiSaathi Learning Platform</p>
+                                <small data-i18n="learningRecognition">Digital Learning Recognition</small>
+                            </div>
+
+                            <div class="certificate-seal">
+                                <span>✓</span>
+                                <strong data-i18n="learned">LEARNED</strong>
+                                <small data-i18n="digitalSafety">DIGITAL SAFETY</small>
+                            </div>
+
+                        </div>
+
+                        <div class="certificate-bottom" data-i18n="certificateFooter">
+                            Learn Digital Skills. Stay Safe. Stay Connected.
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Certificate eligibility -->
+                <div
+                    id="certificateStatus"
+                    class="certificate-status no-print"
+                    role="status"
+                    aria-live="polite">
+
+                    <h3 data-i18n="statusTitle">Certificate Status</h3>
+
+                    <p id="certificateStatusText" data-i18n="loadingStatus">
+                        Your certificate information will appear here after your progress loads.
+                    </p>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="certificate-actions no-print">
+
+                    <button
+                        id="printCertificate"
+                        class="btn btn-primary"
+                        type="button"
+                        disabled
+                        data-i18n="printCertificate">
+                        🖨️ Print / Save as PDF
+                    </button>
+
+                    <button
+                        id="downloadCertificate"
+                        class="btn btn-secondary"
+                        type="button"
+                        disabled
+                        data-i18n="downloadCertificate">
+                        Download Certificate
+                    </button>
+
+                    <a
+                        href="/dashboard.html"
+                        class="btn btn-secondary"
+                        data-i18n="backDashboard">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+                <!-- Achievement badges -->
+                <div class="achievement-section no-print">
+
+                    <h2 data-i18n="badgesTitle">Your Achievement Badges</h2>
+
+                    <p data-i18n="badgesDescription">
+                        Earn badges by completing learning activities and quizzes.
+                    </p>
+
+                    <div id="certificateBadges" class="badge-grid">
+
+                        <div class="achievement-card" id="badgeExplorer">
+                            <div class="achievement-icon">🌟</div>
+                            <h3 data-i18n="badgeExplorerTitle">Digital Explorer</h3>
+                            <p data-i18n="badgeExplorerDescription">
+                                Begin your digital learning journey.
+                            </p>
+                            <span class="badge-status" id="badgeExplorerStatus">
+                                Progress loading...
+                            </span>
+                        </div>
+
+                        <div class="achievement-card" id="badgeUPI">
+                            <div class="achievement-icon">💳</div>
+                            <h3 data-i18n="badgeUPITitle">Safe UPI Practitioner</h3>
+                            <p data-i18n="badgeUPIDescription">
+                                Learn important UPI safety practices.
+                            </p>
+                            <span class="badge-status" id="badgeUPIStatus">
+                                Progress loading...
+                            </span>
+                        </div>
+
+                        <div class="achievement-card" id="badgeGuardian">
+                            <div class="achievement-icon">🛡️</div>
+                            <h3 data-i18n="badgeGuardianTitle">Certified Cyber Guardian</h3>
+                            <p data-i18n="badgeGuardianDescription">
+                                Demonstrate digital safety knowledge.
+                            </p>
+                            <span class="badge-status" id="badgeGuardianStatus">
+                                Progress loading...
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Learning reminder -->
+                <div class="safety-notice no-print">
+
+                    <h2 data-i18n="reminderTitle">
+                        Keep Improving Your Digital Skills
+                    </h2>
+
+                    <p data-i18n="reminderDescription">
+                        Continue learning about smartphone usage, UPI safety,
+                        online scams, WhatsApp privacy and cybercrime awareness.
+                    </p>
+
+                    <a href="/lessons.html" class="btn btn-primary" data-i18n="continueLearning">
+                        Continue Learning
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer no-print">
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p data-i18n="footerTagline">
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p data-i18n="copyright">
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>

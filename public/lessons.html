@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Lessons - DigiSaathi</title>
+    <script src="/js/read-aloud.js" defer></script>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/lessons-list.js" defer></script>
+</head>
+
+<body>
+
+    <div class="safety-banner" id="safetyBanner">
+        SIMULATION ENVIRONMENT: Never enter real Bank PINs, OTPs, or Passwords.
+    </div>
+
+    <header class="main-header">
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">DigiSaathi</a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                aria-label="Open navigation menu"
+                type="button">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+                <a href="/index.html" data-nav="home">Home</a>
+                <a href="/dashboard.html" data-nav="dashboard">Dashboard</a>
+                <a href="/lessons.html" class="active" data-nav="lessons">Lessons</a>
+                <a href="/videos.html" data-nav="videos">Videos</a>
+                <a href="/family.html" data-nav="family">Family</a>
+                <a href="/certificate.html" data-nav="certificate">Certificate</a>
+                <a href="/login.html" data-nav="login">Login</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="mainContent">
+
+        <!-- Accessibility -->
+        <section class="accessibility-section">
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button" aria-label="Decrease font size">
+                            A-
+                        </button>
+
+                        <button id="increaseFont" type="button" aria-label="Increase font size">
+                            A+
+                        </button>
+
+                        <button id="resetFont" type="button">
+                            Reset
+                        </button>
+
+                        <button id="contrastToggle" type="button" aria-pressed="false">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+                        <label for="languageSelect" id="languageLabel">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="kn">ಕನ್ನಡ</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="voiceStatus" class="voice-status" aria-live="polite"></p>
+
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero">
+            <div class="container">
+
+                <h1 id="pageTitle">Learn Digital Skills Step by Step</h1>
+
+                <p id="pageIntro">
+                    Welcome to DigiSaathi Learning Academy!
+                    Explore simple lessons about smartphones,
+                    UPI safety, online banking, cyber safety,
+                    WhatsApp and other useful digital services.
+                </p>
+
+                <p id="pageSubIntro">
+                    Learn at your own pace. Complete lessons
+                    and quizzes to improve your digital knowledge.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="learning-overview">
+            <div class="container">
+
+                <h2 id="journeyTitle">Your Learning Journey</h2>
+
+                <div class="progress-summary">
+
+                    <div class="progress-card">
+                        <h3 id="lessonsCompleted">0</h3>
+                        <p id="completedLabel">Lessons Completed</p>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3>12</h3>
+                        <p id="totalLabel">Total Lessons</p>
+                    </div>
+
+                    <div class="progress-card">
+                        <h3 id="lessonProgressPercent">0%</h3>
+                        <p id="overallLabel">Overall Progress</p>
+                    </div>
+
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-track">
+                        <div
+                            id="lessonsProgressBar"
+                            class="progress-fill"
+                            style="width: 0%;">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- All lessons -->
+        <section class="lessons-section">
+            <div class="container">
+
+                <h2 id="allLessonsTitle">All 12 Learning Lessons</h2>
+
+                <p class="section-description" id="lessonsDescription">
+                    Select a lesson to read the explanation,
+                    understand important safety tips and
+                    complete the practice quiz.
+                </p>
+
+                <div id="lessonsContainer" class="lessons-grid">
+                    <p id="lessonsLoading">Loading lessons...</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Safety rules -->
+        <section class="safety-section">
+            <div class="container">
+
+                <h2 id="safetyTitle">Remember These Digital Safety Rules</h2>
+
+                <ul id="safetyRules">
+                    <li>Never share your OTP with anyone.</li>
+                    <li>Never share your UPI PIN or banking password.</li>
+                    <li>Do not open suspicious links.</li>
+                    <li>Verify information before forwarding messages.</li>
+                    <li>Ask a trusted person for help if something seems suspicious.</li>
+                </ul>
+
+                <p id="cybercrimeText">
+                    If you suspect financial cybercrime in India,
+                    call <a href="tel:1930">1930</a> or visit
+                    <a
+                        href="https://cybercrime.gov.in/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        the National Cyber Crime Reporting Portal
+                    </a>.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Bottom navigation -->
+        <section class="section-cta">
+            <div class="container">
+
+                <h2 id="ctaTitle">Keep Learning with DigiSaathi</h2>
+
+                <p id="ctaDescription">
+                    Every lesson helps you become more confident
+                    and safer when using digital technology.
+                </p>
+
+                <a href="/dashboard.html" class="btn btn-primary" id="dashboardButton">
+                    Go to Dashboard
+                </a>
+
+                <a href="/videos.html" class="btn btn-secondary" id="videosButton">
+                    Watch Video Tutorials
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p id="footerTagline">
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p id="footerCopyright">
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>

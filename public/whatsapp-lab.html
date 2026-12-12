@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WhatsApp Safety Lab - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/whatsapp.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Permanent safety warning -->
+    <div class="safety-banner">
+        <strong>SIMULATION ENVIRONMENT:</strong>
+        Never enter real Bank PINs, OTPs, or Passwords.
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">
+                DigiSaathi
+            </a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+
+                <a href="/index.html">Home</a>
+
+                <a href="/dashboard.html">Dashboard</a>
+
+                <a href="/lessons.html">Lessons</a>
+
+                <a href="/upi-simulator.html">UPI Simulator</a>
+
+                <a href="/scam-checker.html">Scam Checker</a>
+
+                <a href="/whatsapp-lab.html" class="active">
+                    WhatsApp Lab
+                </a>
+
+                <a href="/videos.html">Videos</a>
+
+                <a href="/family.html">Family</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Accessibility toolbar -->
+        <section class="accessibility-section">
+
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button">
+                            A-
+                        </button>
+
+                        <button id="increaseFont" type="button">
+                            A+
+                        </button>
+
+                        <button id="resetFont" type="button">
+                            Reset
+                        </button>
+
+                        <button
+                            id="contrastToggle"
+                            type="button"
+                            aria-pressed="false">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+
+                        <label for="languageSelect">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+
+                            <option value="en">English</option>
+
+                            <option value="kn">ಕನ್ನಡ</option>
+
+                            <option value="hi">हिन्दी</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="voiceStatus"
+                    class="voice-status"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero">
+
+            <div class="container">
+
+                <h1>WhatsApp Safety Practice Lab</h1>
+
+                <p>
+                    Learn how to identify suspicious WhatsApp
+                    messages and protect your personal information.
+                </p>
+
+                <p>
+                    Read the fictional conversation and choose
+                    the safest response.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Safety notice -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Practice Environment Only</h2>
+
+                <p>
+                    This is a fictional WhatsApp-style demonstration.
+                    It is not connected to WhatsApp or any real contact.
+                </p>
+
+                <p>
+                    No real messages are sent, no OTP is requested
+                    and no personal information is collected.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- WhatsApp simulation -->
+        <section class="whatsapp-section">
+
+            <div class="container">
+
+                <h2>Identify the Suspicious Message</h2>
+
+                <div class="whatsapp-phone">
+
+                    <!-- Chat header -->
+                    <div class="whatsapp-header">
+
+                        <div class="contact-avatar">
+                            ?
+                        </div>
+
+                        <div class="contact-details">
+
+                            <h3>Unknown Contact</h3>
+
+                            <span>Fictional practice contact</span>
+
+                        </div>
+
+                        <div class="chat-menu-icon">
+                            ⋮
+                        </div>
+
+                    </div>
+
+                    <!-- Chat body -->
+                    <div
+                        id="chatMessages"
+                        class="whatsapp-chat-body">
+
+                        <div class="chat-date">
+                            TODAY
+                        </div>
+
+                        <div class="chat-message received">
+
+                            <p>
+                                Congratulations! 🎉
+                                You have won a special lottery prize
+                                of ₹50,000.
+                            </p>
+
+                            <span class="message-time">
+                                10:30 AM
+                            </span>
+
+                        </div>
+
+                        <div class="chat-message received">
+
+                            <p>
+                                Your reward will expire soon.
+                                Complete verification immediately
+                                to claim your prize.
+                            </p>
+
+                            <span class="message-time">
+                                10:31 AM
+                            </span>
+
+                        </div>
+
+                        <div class="chat-message received suspicious-message">
+
+                            <p>
+                                Please share your OTP to complete
+                                the verification process.
+                            </p>
+
+                            <span class="message-time">
+                                10:32 AM
+                            </span>
+
+                        </div>
+
+                        <div class="chat-warning">
+
+                            ⚠️ This is a fictional suspicious
+                            message used for learning.
+
+                        </div>
+
+                    </div>
+
+                    <!-- Chat footer -->
+                    <div class="whatsapp-footer">
+
+                        <span>
+                            🔒 Practice simulation — messaging disabled
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- User choices -->
+                <div class="response-section">
+
+                    <h2>What Would You Do?</h2>
+
+                    <p>
+                        Select one of the following actions
+                        to understand its safety implications.
+                    </p>
+
+                    <div class="response-options">
+
+                        <button
+                            type="button"
+                            id="sendOtpOption"
+                            class="response-button unsafe-option">
+
+                            <span class="response-icon">❌</span>
+
+                            <span>
+                                <strong>Send OTP</strong>
+
+                                <small>
+                                    Unsafe choice — learn why
+                                </small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="askIdentityOption"
+                            class="response-button safe-option">
+
+                            <span class="response-icon">❓</span>
+
+                            <span>
+                                <strong>Ask Who This Is</strong>
+
+                                <small>
+                                    Learn how to verify an unknown contact
+                                </small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="blockReportOption"
+                            class="response-button safe-option">
+
+                            <span class="response-icon">🛡️</span>
+
+                            <span>
+                                <strong>Block and Report Spam</strong>
+
+                                <small>
+                                    Learn about the safer response
+                                </small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Feedback -->
+                <div
+                    id="whatsappFeedback"
+                    class="whatsapp-feedback"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+
+                    <h3 id="feedbackTitle">
+                        Learning Feedback
+                    </h3>
+
+                    <p id="feedbackText"></p>
+
+                    <ul id="feedbackTips"></ul>
+
+                </div>
+
+                <!-- Reset -->
+                <div class="simulator-actions">
+
+                    <button
+                        type="button"
+                        id="resetWhatsAppLab"
+                        class="btn btn-secondary">
+
+                        Restart Practice
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Safety tips -->
+        <section class="safety-section">
+
+            <div class="container">
+
+                <h2>Five Important WhatsApp Safety Rules</h2>
+
+                <div class="learning-grid">
+
+                    <article class="learning-card">
+
+                        <h3>1. Never Share OTPs</h3>
+
+                        <p>
+                            An OTP is private.
+                            Never share it with unknown people,
+                            callers or message senders.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>2. Verify Unknown Contacts</h3>
+
+                        <p>
+                            Be careful with unexpected messages.
+                            Verify someone's identity using
+                            a trusted contact method.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>3. Avoid Suspicious Links</h3>
+
+                        <p>
+                            Do not open unfamiliar links that
+                            promise prizes, money or urgent rewards.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>4. Do Not Forward Fake News</h3>
+
+                        <p>
+                            Check information using reliable
+                            sources before forwarding messages.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>5. Block and Report Spam</h3>
+
+                        <p>
+                            Use the messaging application's
+                            official blocking and reporting
+                            options for suspicious contacts.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Reporting -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Need Help?</h2>
+
+                <p>
+                    For suspected financial cybercrime in India,
+                    call the cyber financial fraud helpline:
+                    <a href="tel:1930">1930</a>.
+                </p>
+
+                <p>
+                    You can also visit:
+                    <a
+                        href="https://cybercrime.gov.in/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        National Cyber Crime Reporting Portal
+                    </a>.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom navigation -->
+        <section class="section-cta">
+
+            <div class="container">
+
+                <h2>Continue Learning with DigiSaathi</h2>
+
+                <a
+                    href="/lessons.html"
+                    class="btn btn-primary">
+                    Back to Lessons
+                </a>
+
+                <a
+                    href="/scam-checker.html"
+                    class="btn btn-secondary">
+                    Try Scam Checker
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p>
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p>
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

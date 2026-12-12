@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trusted Family Contacts - DigiSaathi</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/family.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Permanent safety warning -->
+    <div class="safety-banner">
+        <strong>SIMULATION ENVIRONMENT:</strong>
+        Never enter real Bank PINs, OTPs, or Passwords.
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">
+                DigiSaathi
+            </a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+
+                <a href="/index.html">Home</a>
+
+                <a href="/dashboard.html">Dashboard</a>
+
+                <a href="/lessons.html">Lessons</a>
+
+                <a href="/upi-simulator.html">UPI Simulator</a>
+
+                <a href="/scam-checker.html">Scam Checker</a>
+
+                <a href="/whatsapp-lab.html">WhatsApp Lab</a>
+
+                <a href="/videos.html">Videos</a>
+
+                <a href="/chatbot.html">Help Assistant</a>
+
+                <a href="/family.html" class="active">
+                    Family Contacts
+                </a>
+
+                <a href="/certificate.html">Certificate</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Accessibility toolbar -->
+        <section class="accessibility-section">
+
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button">
+                            A-
+                        </button>
+
+                        <button id="increaseFont" type="button">
+                            A+
+                        </button>
+
+                        <button id="resetFont" type="button">
+                            Reset
+                        </button>
+
+                        <button
+                            id="contrastToggle"
+                            type="button"
+                            aria-pressed="false">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+
+                        <label for="languageSelect">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+
+                            <option value="en">English</option>
+
+                            <option value="kn">ಕನ್ನಡ</option>
+
+                            <option value="hi">हिन्दी</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="voiceStatus"
+                    class="voice-status"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero">
+
+            <div class="container">
+
+                <h1>Trusted Family Contacts</h1>
+
+                <p>
+                    Stay connected with people you trust.
+                    Save family members or trusted contacts
+                    who can help you with digital technology.
+                </p>
+
+                <p>
+                    You can view your saved contacts and
+                    call them whenever you need assistance.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Privacy notice -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Privacy and Permission</h2>
+
+                <ul>
+
+                    <li>Only save contacts with their permission.</li>
+
+                    <li>Do not save banking passwords, OTPs or PINs.</li>
+
+                    <li>Contact information is stored in this browser's local storage.</li>
+
+                    <li>Other people using the same browser profile may be able to access these contacts.</li>
+
+                    <li>Do not use this feature to store emergency medical or financial secrets.</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- Family contacts -->
+        <section class="family-section">
+
+            <div class="container">
+
+                <div class="family-layout">
+
+                    <!-- Add contact form -->
+                    <div class="family-card">
+
+                        <h2>Add Trusted Contact</h2>
+
+                        <p>
+                            Enter the details of a family member
+                            or trusted person.
+                        </p>
+
+                        <form id="familyContactForm">
+
+                            <div class="form-group">
+
+                                <label for="contactName">
+                                    Contact Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="contactName"
+                                    name="contactName"
+                                    maxlength="60"
+                                    placeholder="Enter contact name"
+                                    autocomplete="name"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="contactPhone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="contactPhone"
+                                    name="contactPhone"
+                                    placeholder="Enter phone number"
+                                    maxlength="16"
+                                    autocomplete="tel"
+                                    inputmode="tel"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="contactRelation">
+                                    Relationship
+                                </label>
+
+                                <select
+                                    id="contactRelation"
+                                    name="contactRelation"
+                                    required>
+
+                                    <option value="">
+                                        Select relationship
+                                    </option>
+
+                                    <option value="Family Member">
+                                        Family Member
+                                    </option>
+
+                                    <option value="Parent">
+                                        Parent
+                                    </option>
+
+                                    <option value="Sibling">
+                                        Sibling
+                                    </option>
+
+                                    <option value="Relative">
+                                        Relative
+                                    </option>
+
+                                    <option value="Friend">
+                                        Friend
+                                    </option>
+
+                                    <option value="Other">
+                                        Other Trusted Person
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label class="checkbox-label">
+
+                                    <input
+                                        type="checkbox"
+                                        id="contactPermission"
+                                        required>
+
+                                    I confirm that I have permission
+                                    to save this person's contact details.
+
+                                </label>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                id="saveContactButton">
+
+                                Save Contact
+
+                            </button>
+
+                        </form>
+
+                        <div
+                            id="familyMessage"
+                            class="app-message-area"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                    </div>
+
+                    <!-- Contact list -->
+                    <div class="family-card">
+
+                        <h2>My Trusted Contacts</h2>
+
+                        <p>
+                            Your saved trusted contacts
+                            will appear here.
+                        </p>
+
+                        <div
+                            id="familyContactsList"
+                            class="family-contacts-list">
+
+                            <div
+                                id="emptyContacts"
+                                class="empty-state">
+
+                                <div class="empty-icon">👨‍👩‍👧‍👦</div>
+
+                                <h3>No Contacts Added Yet</h3>
+
+                                <p>
+                                    Add a trusted person
+                                    using the form.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p
+                            id="contactCount"
+                            class="small-text">
+                            Total contacts: 0
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Important guidance -->
+        <section class="safety-section">
+
+            <div class="container">
+
+                <h2>When Should You Contact a Trusted Person?</h2>
+
+                <div class="learning-grid">
+
+                    <article class="learning-card">
+
+                        <h3>📱 Technology Help</h3>
+
+                        <p>
+                            Contact someone you trust
+                            if you need help using a smartphone
+                            or a digital application.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>🚨 Suspicious Messages</h3>
+
+                        <p>
+                            Ask a trusted person for guidance
+                            when you receive an unexpected
+                            prize message or suspicious link.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>💳 Payment Questions</h3>
+
+                        <p>
+                            Ask for help if you do not
+                            understand a payment request.
+                            Never share your UPI PIN or OTP.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>🛡️ Online Safety</h3>
+
+                        <p>
+                            Discuss unfamiliar websites,
+                            applications and online requests
+                            before taking action.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Official emergency information -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Important Helpline Numbers</h2>
+
+                <p>
+                    Financial cybercrime helpline:
+                    <a href="tel:1930">1930</a>
+                </p>
+
+                <p>
+                    Emergency helpline:
+                    <a href="tel:112">112</a>
+                </p>
+
+                <p>
+                    <a
+                        href="https://cybercrime.gov.in/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        National Cyber Crime Reporting Portal
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Navigation -->
+        <section class="section-cta">
+
+            <div class="container">
+
+                <h2>Keep Learning with DigiSaathi</h2>
+
+                <a
+                    href="/dashboard.html"
+                    class="btn btn-primary">
+                    Go to Dashboard
+                </a>
+
+                <a
+                    href="/certificate.html"
+                    class="btn btn-secondary">
+                    View Certificate
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p>
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p>
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DigiSaathi Help Assistant</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/read-aloud.js" defer></script>
+    <script src="/js/accessibility.js" defer></script>
+    <script src="/js/voice.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/chatbot.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Permanent safety warning -->
+    <div class="safety-banner">
+        <strong>SIMULATION ENVIRONMENT:</strong>
+        Never enter real Bank PINs, OTPs, or Passwords.
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">
+                DigiSaathi
+            </a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+
+                <a href="/index.html">Home</a>
+
+                <a href="/dashboard.html">Dashboard</a>
+
+                <a href="/lessons.html">Lessons</a>
+
+                <a href="/upi-simulator.html">UPI Simulator</a>
+
+                <a href="/scam-checker.html">Scam Checker</a>
+
+                <a href="/whatsapp-lab.html">WhatsApp Lab</a>
+
+                <a href="/videos.html">Videos</a>
+
+                <a href="/chatbot.html" class="active">
+                    Help Assistant
+                </a>
+
+                <a href="/family.html">Family</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Accessibility toolbar -->
+        <section class="accessibility-section">
+
+            <div class="container">
+
+                <div class="accessibility-toolbar">
+
+                    <div class="accessibility-buttons">
+
+                        <button id="decreaseFont" type="button">
+                            A-
+                        </button>
+
+                        <button id="increaseFont" type="button">
+                            A+
+                        </button>
+
+                        <button id="resetFont" type="button">
+                            Reset
+                        </button>
+
+                        <button
+                            id="contrastToggle"
+                            type="button"
+                            aria-pressed="false">
+                            High Contrast
+                        </button>
+
+                        <button id="readAloud" type="button">
+                            🔊 Read Aloud
+                        </button>
+
+                        <button id="stopReading" type="button">
+                            ⏹ Stop
+                        </button>
+
+                        <button id="voiceNavigation" type="button">
+                            🎤 Voice Navigation
+                        </button>
+
+                    </div>
+
+                    <div class="language-control">
+
+                        <label for="languageSelect">
+                            Select Language:
+                        </label>
+
+                        <select id="languageSelect">
+
+                            <option value="en">English</option>
+
+                            <option value="kn">ಕನ್ನಡ</option>
+
+                            <option value="hi">हिन्दी</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="voiceStatus"
+                    class="voice-status"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Introduction -->
+        <section class="page-hero">
+
+            <div class="container">
+
+                <h1>DigiSaathi Smart Help Assistant</h1>
+
+                <p>
+                    Have questions about smartphones,
+                    online payments or digital safety?
+                    Ask our learning assistant.
+                </p>
+
+                <p>
+                    Get simple educational answers in
+                    English, Kannada or Hindi.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Chatbot safety notice -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Your Safety Comes First</h2>
+
+                <p>
+                    This assistant provides general digital
+                    safety education. It is not a bank,
+                    government authority or emergency service.
+                </p>
+
+                <p>
+                    Never enter your OTP, UPI PIN, password,
+                    bank details or Aadhaar number in this chat.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Chatbot -->
+        <section class="chatbot-section">
+
+            <div class="container">
+
+                <div class="chatbot-card">
+
+                    <!-- Chat header -->
+                    <div class="chatbot-header">
+
+                        <div class="chatbot-avatar">
+                            🤖
+                        </div>
+
+                        <div>
+
+                            <h2>DigiSaathi Assistant</h2>
+
+                            <p>
+                                Your Digital Safety Learning Companion
+                            </p>
+
+                            <span class="chatbot-status">
+                                ● Educational assistant
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Messages -->
+                    <div
+                        id="chatMessages"
+                        class="chat-messages"
+                        role="log"
+                        aria-live="polite"
+                        aria-relevant="additions">
+
+                        <div class="bot-message">
+
+                            <div class="message-avatar">
+                                🤖
+                            </div>
+
+                            <div class="message-content">
+
+                                <strong>DigiSaathi Assistant</strong>
+
+                                <p id="welcomeMessage">
+                                    Hello! Welcome to DigiSaathi.
+                                    I can help you learn about UPI safety,
+                                    OTP protection, QR codes, online scams
+                                    and cybercrime reporting.
+
+                                    What would you like to learn today?
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Quick questions -->
+                    <div class="quick-questions">
+
+                        <h3>Choose a Question</h3>
+
+                        <div class="quick-question-buttons">
+
+                            <button
+                                type="button"
+                                class="quick-question"
+                                data-question="What is UPI PIN safety?">
+                                💳 UPI PIN Safety
+                            </button>
+
+                            <button
+                                type="button"
+                                class="quick-question"
+                                data-question="Why should I never share my OTP?">
+                                🔐 OTP Safety
+                            </button>
+
+                            <button
+                                type="button"
+                                class="quick-question"
+                                data-question="How do I use QR codes safely?">
+                                📷 QR Code Safety
+                            </button>
+
+                            <button
+                                type="button"
+                                class="quick-question"
+                                data-question="How can I identify online scams?">
+                                🚨 Online Scams
+                            </button>
+
+                            <button
+                                type="button"
+                                class="quick-question"
+                                data-question="How do I report cybercrime in India?">
+                                🛡️ Report Cybercrime
+                            </button>
+
+                            <button
+                                type="button"
+                                class="quick-question"
+                                data-question="How can I stay safe on WhatsApp?">
+                                💬 WhatsApp Safety
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Input area -->
+                    <form id="chatForm" class="chat-input-area">
+
+                        <label
+                            for="chatInput"
+                            class="visually-hidden">
+                            Type your question
+                        </label>
+
+                        <input
+                            type="text"
+                            id="chatInput"
+                            maxlength="300"
+                            placeholder="Type your question here..."
+                            autocomplete="off"
+                            required>
+
+                        <button
+                            type="submit"
+                            id="sendMessageButton"
+                            class="btn btn-primary">
+                            Send
+                        </button>
+
+                    </form>
+
+                    <div class="chat-controls">
+
+                        <button
+                            type="button"
+                            id="clearChatButton"
+                            class="btn btn-secondary">
+                            Clear Chat
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Important topics -->
+        <section class="safety-section">
+
+            <div class="container">
+
+                <h2>What Can DigiSaathi Help You With?</h2>
+
+                <div class="learning-grid">
+
+                    <article class="learning-card">
+
+                        <h3>💳 UPI Payments</h3>
+
+                        <p>
+                            Understand how digital payments
+                            work and how to protect your PIN.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>🔐 OTP Protection</h3>
+
+                        <p>
+                            Learn why OTPs are private
+                            and must never be shared.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>🚨 Scam Awareness</h3>
+
+                        <p>
+                            Understand suspicious links,
+                            fake offers and scam messages.
+                        </p>
+
+                    </article>
+
+                    <article class="learning-card">
+
+                        <h3>📷 QR Code Safety</h3>
+
+                        <p>
+                            Learn to identify payment requests
+                            and check details before approving.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Emergency support -->
+        <section class="container">
+
+            <div class="safety-notice">
+
+                <h2>Important Helpline Numbers</h2>
+
+                <p>
+                    Financial cybercrime helpline:
+                    <a href="tel:1930">1930</a>
+                </p>
+
+                <p>
+                    Emergency helpline:
+                    <a href="tel:112">112</a>
+                </p>
+
+                <p>
+                    <a
+                        href="https://cybercrime.gov.in/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        National Cyber Crime Reporting Portal
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom navigation -->
+        <section class="section-cta">
+
+            <div class="container">
+
+                <h2>Learn More with DigiSaathi</h2>
+
+                <a
+                    href="/lessons.html"
+                    class="btn btn-primary">
+                    Explore Lessons
+                </a>
+
+                <a
+                    href="/dashboard.html"
+                    class="btn btn-secondary">
+                    Go to Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <h3>DigiSaathi</h3>
+
+            <p>
+                Learn Digital Skills. Stay Safe. Stay Connected.
+            </p>
+
+            <p>
+                © 2026 DigiSaathi Digital Literacy Academy.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Lesson - DigiSaathi</title>
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+<script src="/js/read-aloud.js" defer></script>
+<script src="/js/accessibility.js" defer></script>
+<script src="/js/voice.js" defer></script>
+<script src="/js/app.js" defer></script>
+<script src="/js/lessons.js" defer></script>
+<script src="/js/lesson-page-i18n.js" defer></script>
+<head>
+
+<body>
+
+    <div class="safety-banner">
+        <strong data-page-i18n="safetyTitle">SIMULATION ENVIRONMENT:</strong>
+        <span data-page-i18n="safetyText">Never enter real Bank PINs, OTPs, or Passwords.</span>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-content">
+
+            <a href="/index.html" class="logo">DigiSaathi</a>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                data-page-i18n-aria="menuLabel">
+                ☰
+            </button>
+
+            <nav id="navigation" class="navigation">
+                <a href="/index.html" data-page-i18n="navHome">Home</a>
+                <a href="/dashboard.html" data-page-i18n="navDashboard">Dashboard</a>
+                <a href="/lessons.html" data-page-i18n="navLessons">Lessons</a>
+                <a href="/videos.html" data-page-i18n="navVideos">Videos</a>
+                <a href="/chatbot.html" data-page-i18n="navHelp">Help</a>
+
+                <button type="button" data-auth-logout class="btn btn-secondary"
+                    data-page-i18n="logout">
+                    Logout
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="mainContent" class="container page-container">
+
+        <section class="accessibility-toolbar">
+
+            <h2 data-page-i18n="accessibilityTitle">Accessibility Settings</h2>
+
+            <div class="accessibility-controls">
+                <button id="decreaseFont" type="button">A-</button>
+                <button id="resetFont" type="button">A</button>
+                <button id="increaseFont" type="button">A+</button>
+
+                <button id="contrastToggle" type="button"
+                    data-page-i18n="highContrast">High Contrast</button>
+
+                <button id="readAloud" type="button"
+                    data-page-i18n="readAloud">Read Aloud</button>
+
+                <button id="stopReading" type="button"
+                    data-page-i18n="stopReading">Stop Reading</button>
+
+                <button id="voiceNavigation" type="button"
+                    data-page-i18n="voiceNavigation">Voice Navigation</button>
+            </div>
+
+            <p id="voiceStatus" aria-live="polite"></p>
+
+            <div class="language-selector">
+                <label for="languageSelect" data-page-i18n="selectLanguage">
+                    Select Language:
+                </label>
+
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+
+        </section>
+
+        <div class="page-navigation">
+            <a href="/lessons.html" class="btn btn-secondary"
+                data-page-i18n="backToLessons">
+                ← Back to All Lessons
+            </a>
+        </div>
+
+        <section class="lesson-header card">
+
+            <span class="badge">
+                <span id="lessonNumber">Lesson 1 of 12</span>
+            </span>
+
+            <h1 id="lessonTitle">Loading Lesson...</h1>
+
+            <p id="lessonDescription">Please wait while the lesson loads.</p>
+
+            <p>
+                <strong data-page-i18n="statusLabel">Status:</strong>
+                <span id="lessonCompletionStatus">Not completed</span>
+            </p>
+
+        </section>
+
+        <section class="lesson-progress-section card">
+
+            <h2 data-page-i18n="progressTitle">Your Learning Progress</h2>
+
+            <div
+                id="lessonProgressContainer"
+                class="progress-bar-container"
+                role="progressbar"
+                aria-label="Completed lessons"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0">
+
+                <div
+                    id="lessonProgressBar"
+                    class="progress-bar"
+                    style="width: 0%;">
+                </div>
+            </div>
+
+            <p id="lessonProgressText">0 / 12 lessons completed (0%)</p>
+
+        </section>
+
+        <section class="card lesson-section">
+
+            <h2 data-page-i18n="objectivesTitle">What You Will Learn</h2>
+
+            <p data-page-i18n="objectivesIntro">
+                After completing this lesson, you will be able to:
+            </p>
+
+            <div id="lessonObjectives">
+                <p>Loading learning objectives...</p>
+            </div>
+
+        </section>
+
+        <section class="card lesson-section">
+
+            <h2 data-page-i18n="explanationTitle">Lesson Explanation</h2>
+
+            <div id="lessonBody">
+                <p>Loading lesson content...</p>
+            </div>
+
+        </section>
+
+        <section class="card lesson-section">
+
+            <h2 data-page-i18n="keyPointsTitle">Important Points to Remember</h2>
+
+            <ul id="lessonKeyPoints">
+                <li>Loading important points...</li>
+            </ul>
+
+        </section>
+
+        <section class="card lesson-section">
+
+            <h2 data-page-i18n="exampleTitle">Practical Example</h2>
+
+            <div class="example-box">
+                <p id="lessonExample">Loading practical example...</p>
+            </div>
+
+        </section>
+
+        <section class="card lesson-section quiz-section">
+
+            <div class="quiz-heading">
+                <h2 data-page-i18n="quizTitle">Test Your Knowledge</h2>
+
+                <span id="quizQuestionCount" class="badge"
+                    data-page-i18n="questionCount">
+                    3 Questions
+                </span>
+            </div>
+
+            <p data-page-i18n="quizInstructions">
+                Answer all three questions. You need at least two correct answers to complete this lesson.
+            </p>
+
+            <form id="lessonQuizForm">
+
+                <div id="quizQuestions">
+                    <p>Loading quiz questions...</p>
+                </div>
+
+                <button type="submit" id="submitQuiz" class="btn btn-primary"
+                    data-page-i18n="submitQuiz">
+                    Submit Quiz
+                </button>
+
+            </form>
+
+            <div id="quizResult" class="quiz-result" hidden aria-live="polite">
+
+                <h3 id="quizResultTitle" data-page-i18n="quizResult">
+                    Quiz Result
+                </h3>
+
+                <p id="quizScore"></p>
+                <p id="quizFeedback"></p>
+
+            </div>
+
+            <div id="lessonCompletionMessage" class="completion-message"
+                hidden aria-live="polite">
+
+                <h3 data-page-i18n="lessonCompleted">Lesson Completed!</h3>
+
+                <p data-page-i18n="completionText">
+                    Congratulations! You have successfully completed this lesson.
+                </p>
+
+                <p id="lessonPoints"></p>
+
+                <a href="/lessons.html" class="btn btn-primary"
+                    data-page-i18n="continueLearning">
+                    Continue Learning
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="lesson-navigation card">
+
+            <button type="button" id="previousLesson"
+                class="btn btn-secondary" disabled
+                data-page-i18n="previousLesson">
+                ← Previous Lesson
+            </button>
+
+            <a href="/lessons.html" class="btn btn-secondary"
+                data-page-i18n="allLessons">
+                All Lessons
+            </a>
+
+            <button type="button" id="nextLesson"
+                class="btn btn-primary"
+                data-page-i18n="nextLesson">
+                Next Lesson →
+            </button>
+
+        </section>
+
+        <section class="safety-section card">
+
+            <h2 data-page-i18n="safetyReminderTitle">
+                Remember Your Digital Safety
+            </h2>
+
+            <p data-page-i18n="safetyReminderText">
+                Never share your real OTP, bank PIN, UPI PIN or passwords with anyone.
+            </p>
+
+            <p>
+                <span data-page-i18n="cybercrimeHelp">
+                    If you experience financial cybercrime in India, contact your bank immediately and call
+                </span>
+                <a href="tel:1930">1930</a>.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p data-page-i18n="footerCopyright">
+                © 2026 DigiSaathi - Digital and UPI Safety Academy
+            </p>
+
+            <p data-page-i18n="footerTagline">
+                Learn Digital Skills. Stay Safe Online.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
