@@ -164,12 +164,19 @@ const authLimiter = rateLimit({
     }
 });
 
+
 // General API rate limiter.
+// Render health checks are excluded so they are not blocked.
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 200,
     standardHeaders: "draft-7",
-    legacyHeaders: false
+    legacyHeaders: false,
+
+    // Exclude only the Render health-check endpoint.
+    skip: (req) => {
+        return req.originalUrl.split("?")[0] === "/api/health";
+    }
 });
 
 app.use("/api", apiLimiter);
