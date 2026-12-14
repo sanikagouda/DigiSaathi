@@ -1729,6 +1729,49 @@ lessons.forEach(lesson => {
         );
     }
 
+
+async function syncProgressToServer(lessonId) {
+    try {
+        if (!window.DigiSaathi?.apiRequest) {
+            console.warn("DigiSaathi API is not ready.");
+            return;
+        }
+
+        if (
+            !Number.isInteger(lessonId) ||
+            lessonId < 1 ||
+            lessonId > 12
+        ) {
+            console.warn("Invalid lesson ID.");
+            return;
+        }
+
+        const response = await window.DigiSaathi.apiRequest(
+            "/api/progress/sync",
+            {
+                method: "POST",
+                body: {
+                    lessonId: lessonId
+                }
+            }
+        );
+
+        console.log(
+            "DigiSaathi progress synchronized:",
+            response.progress
+        );
+
+        return response;
+
+    } catch (error) {
+        console.warn(
+            "Progress synchronization failed:",
+            error.message
+        );
+    }
+}
+
+
     function markLessonCompleted(id) {
         const progress = getLocalProgress();
 
@@ -1950,6 +1993,7 @@ lessons.forEach(lesson => {
 
         if (passed) {
             const newlyCompleted = markLessonCompleted(lessonId);
+            syncProgressToServer(lessonId);
 
             const completion = document.getElementById(
                 "lessonCompletionMessage"

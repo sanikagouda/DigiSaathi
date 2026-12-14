@@ -789,24 +789,67 @@
     // =========================================
     // LOAD AND UPDATE CERTIFICATE
     // =========================================
+    
+async function updateCertificate() {
+    try {
+        if (!window.DigiSaathi?.apiRequest) {
+            throw new Error("Account API is unavailable.");
+        }
 
-    async function updateCertificate() {
-        currentProgress = readLocalProgress();
+        // Get progress for the currently logged-in account.
+        const response = await window.DigiSaathi.apiRequest(
+            "/api/dashboard"
+        );
 
-        completedCount =
-            getCompletedCount(currentProgress);
+        if (
+            !response ||
+            !response.success ||
+            !response.user ||
+            !response.progress
+        ) {
+            throw new Error("Could not load account progress.");
+        }
 
-        mastery =
-            calculateMastery(completedCount, currentProgress);
+        // Use server-side account progress, not shared localStorage.
+        currentProgress = response.progress;
 
-        totalPoints =
-            getTotalPoints(currentProgress);
+        completedCount = getCompletedCount(currentProgress);
+
+        mastery = calculateMastery(
+            completedCount,
+            currentProgress
+        );
+
+        totalPoints = getTotalPoints(currentProgress);
 
         learnerName =
-            await getLearnerName();
+            response.user.fullName ||
+            response.user.full_name ||
+            response.user.username ||
+            t("learnerFallback");
 
         applyTranslations();
+
+    } catch (error) {
+        console.error("Certificate loading error:", error);
+
+        // Do not display another account's locally stored progress.
+        currentProgress = {};
+        completedCount = 0;
+        mastery = 0;
+        totalPoints = 0;
+        learnerName = t("learnerFallback");
+
+        applyTranslations();
+
+        showCertificateMessage(
+            "Unable to load your account progress. Please log in again and refresh.",
+            "error"
+        );
     }
+}
+
+
 
     // =========================================
     // PRINT CERTIFICATE

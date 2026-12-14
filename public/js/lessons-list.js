@@ -3,7 +3,7 @@
     "use strict";
 
     const TOTAL_LESSONS = 12;
-    const PROGRESS_KEY = "digisaathi_local_progress";
+    let accountCompletedLessons = [];
 
     const pageTranslations = {
         en: {
@@ -320,21 +320,32 @@
     }
 
     function getCompletedLessons() {
-        try {
-            const progress = JSON.parse(
-                localStorage.getItem(PROGRESS_KEY) || "{}"
-            );
-
-            if (!Array.isArray(progress.completed)) {
-                return [];
-            }
-
-            return progress.completed;
-        } catch (error) {
-            console.error("Could not read lesson progress:", error);
-            return [];
-        }
+        return [...accountCompletedLessons];
     }
+    async function loadAccountProgress() {
+    try {
+        const response = await window.DigiSaathi.apiRequest(
+            "/api/dashboard"
+        );
+
+        const ids = response.progress?.completedLessonIds;
+
+        accountCompletedLessons = Array.isArray(ids)
+            ? [...new Set(ids.filter(
+                id => Number.isInteger(id) && id >= 1 && id <= 12
+            ))]
+            : [];
+
+    } catch (error) {
+        console.error("Could not load account progress:", error);
+
+        // Never show another account's local progress.
+        accountCompletedLessons = [];
+    }
+
+    updateProgress(getLanguage());
+    renderLessons(getLanguage());
+}
 
     function updateProgress(language) {
         const completed = getCompletedLessons();
@@ -523,35 +534,39 @@
         );
     }
 
-    function initialize() {
-        // app.js owns the language selector change event.
-        // This script listens for its language-change notification.
-        document.addEventListener("digisaathi:languageChanged", event => {
-            const language = event.detail?.language || getLanguage();
-            translatePage(language);
-        });
+    
+function initialize() {
+    // Listen for language changes.
+    document.addEventListener("digisaathi:languageChanged", event => {
+        const language = event.detail?.language || getLanguage();
+        translatePage(language);
+    });
 
-        // Refresh progress when returning to this page
-        window.addEventListener("focus", () => {
-            updateProgress(getLanguage());
-            renderLessons(getLanguage());
-        });
+    // Refresh account-specific progress when returning to this page.
+    window.addEventListener("focus", () => {
+        loadAccountProgress();
+    });
 
-        translatePage(getLanguage());
-    }
+    translatePage(getLanguage());
+    loadAccountProgress();
+}
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initialize);
-    } else {
-        initialize();
-    }
+// Initialize the page only once.
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, {
+        once: true
+    });
+} else {
+    initialize();
+}
 
-    window.DigiSaathiLessonsList = {
-        translatePage,
-        updateProgress,
-        renderLessons,
-        getCompletedLessons,
-        lessons
-    };
+// Make lesson functions available to other DigiSaathi scripts.
+window.DigiSaathiLessonsList = {
+    translatePage,
+    updateProgress,
+    renderLessons,
+    getCompletedLessons,
+    lessons
+};
 
 })();

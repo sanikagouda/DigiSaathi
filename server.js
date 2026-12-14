@@ -509,6 +509,93 @@ app.post("/api/logout", requireLogin, (req, res) => {
 });
 
 // --------------------------------------------------
+// LESSON PROGRESS SYNC API
+// --------------------------------------------------
+
+
+app.post("/api/progress/sync", requireLogin, (req, res) => {
+    try {
+        const lessonId = req.body.lessonId;
+
+        // Accept only one valid lesson ID.
+        if (
+            !Number.isInteger(lessonId) ||
+            lessonId < 1 ||
+            lessonId > 12
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid lesson ID."
+            });
+        }
+
+        const database = readDatabase();
+
+        const user = database.users.find(
+            item => item.id === req.session.userId
+        );
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found."
+            });
+        }
+
+        user.progress = user.progress || {
+            completedLessons: [],
+            points: 0
+        };
+
+        const previous = Array.isArray(user.progress.completedLessons)
+            ? user.progress.completedLessons.filter(
+                id => Number.isInteger(id) && id >= 1 && id <= 12
+            )
+            : [];
+
+        const merged = [...new Set([
+            ...previous,
+            lessonId
+        ])].sort((a, b) => a - b);
+
+        const isNewCompletion = !previous.includes(lessonId);
+
+        user.progress.completedLessons = merged;
+        user.progress.points = merged.length * 10;
+
+        if (isNewCompletion) {
+            addActivity(
+                database,
+                user.id,
+                `Lesson ${lessonId} completed successfully.`
+            );
+        }
+
+        writeDatabase(database);
+
+        res.json({
+            success: true,
+            message: "Progress synchronized.",
+            progress: {
+                completedLessons: merged,
+                totalLessons: 12,
+                points: user.progress.points,
+                mastery: Math.round((merged.length / 12) * 100)
+            }
+        });
+
+    } catch (error) {
+        console.error("Progress sync error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to synchronize progress."
+        });
+    }
+});
+
+
+// --------------------------------------------------
 // DASHBOARD API
 // --------------------------------------------------
 
@@ -573,6 +660,7 @@ app.get("/api/dashboard", requireLogin, (req, res) => {
             user: publicUser(user),
             progress: {
                 completedLessons: completedLessons.length,
+                completedLessonIds: completedLessons,
                 totalLessons,
                 points,
                 mastery: Math.round(
