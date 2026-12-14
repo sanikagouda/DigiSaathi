@@ -367,59 +367,786 @@
         }
     ];
 
-    const genericQuestions = {
-        en: [
-            {
-                question: "What is the safest action?",
-                options: ["Verify using an official source", "Trust every message", "Share private details"],
-                answer: 0
+    const lessonQuizQuestions = {
+    "3": [
+        {
+            "question": {
+                "en": "What should you do if a caller claiming to be from a bank asks for your OTP?",
+                "kn": "ಬ್ಯಾಂಕ್‌ನಿಂದ ಕರೆ ಮಾಡುತ್ತಿದ್ದೇನೆ ಎನ್ನುವವರು OTP ಕೇಳಿದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "बैंक से होने का दावा करने वाला व्यक्ति OTP माँगे तो क्या करें?"
             },
-            {
-                question: "Should you share confidential information with strangers?",
-                options: ["Yes", "No", "Whenever requested"],
-                answer: 1
+            "options": {
+                "en": [
+                    "End the call and never share the OTP",
+                    "Read the OTP aloud",
+                    "Send it in a message"
+                ],
+                "kn": [
+                    "ಕರೆ ಕಡಿತಗೊಳಿಸಿ OTP ಹಂಚಿಕೊಳ್ಳಬೇಡಿ",
+                    "OTP ಅನ್ನು ಓದಿ ಹೇಳಿ",
+                    "ಸಂದೇಶದಲ್ಲಿ ಕಳುಹಿಸಿ"
+                ],
+                "hi": [
+                    "कॉल समाप्त करें और OTP साझा न करें",
+                    "OTP बोलकर बताएँ",
+                    "मैसेज में भेजें"
+                ]
             },
-            {
-                question: "What should you do if something seems suspicious?",
-                options: ["Stop and verify", "Click immediately", "Forward it"],
-                answer: 0
-            }
-        ],
-        kn: [
-            {
-                question: "ಯಾವುದು ಸುರಕ್ಷಿತ ಕ್ರಮ?",
-                options: ["ಅಧಿಕೃತ ಮೂಲದಿಂದ ಪರಿಶೀಲಿಸಿ", "ಎಲ್ಲ ಸಂದೇಶಗಳನ್ನು ನಂಬಿ", "ಖಾಸಗಿ ವಿವರ ಹಂಚಿಕೊಳ್ಳಿ"],
-                answer: 0
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "A job offer asks you to pay a registration fee before getting work. What is safest?",
+                "kn": "ಕೆಲಸ ನೀಡುವ ಮೊದಲು ನೋಂದಣಿ ಶುಲ್ಕ ಕೇಳಿದರೆ ಸುರಕ್ಷಿತ ಕ್ರಮ ಯಾವುದು?",
+                "hi": "नौकरी देने से पहले पंजीकरण शुल्क माँगा जाए तो सुरक्षित कदम क्या है?"
             },
-            {
-                question: "ಅಪರಿಚಿತರೊಂದಿಗೆ ರಹಸ್ಯ ಮಾಹಿತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಕೇ?",
-                options: ["ಹೌದು", "ಇಲ್ಲ", "ಕೇಳಿದಾಗಲೆಲ್ಲಾ"],
-                answer: 1
+            "options": {
+                "en": [
+                    "Pay immediately",
+                    "Verify the company and offer independently",
+                    "Share bank details"
+                ],
+                "kn": [
+                    "ತಕ್ಷಣ ಹಣ ಪಾವತಿಸಿ",
+                    "ಕಂಪನಿ ಮತ್ತು ಉದ್ಯೋಗದ ಆಫರ್ ಅನ್ನು ಸ್ವತಂತ್ರವಾಗಿ ಪರಿಶೀಲಿಸಿ",
+                    "ಬ್ಯಾಂಕ್ ವಿವರ ಹಂಚಿಕೊಳ್ಳಿ"
+                ],
+                "hi": [
+                    "तुरंत भुगतान करें",
+                    "कंपनी और ऑफर की स्वतंत्र रूप से जाँच करें",
+                    "बैंक विवरण साझा करें"
+                ]
             },
-            {
-                question: "ಏನಾದರೂ ಅನುಮಾನಾಸ್ಪದವಾಗಿದ್ದರೆ ಏನು ಮಾಡಬೇಕು?",
-                options: ["ನಿಲ್ಲಿಸಿ ಪರಿಶೀಲಿಸಿ", "ತಕ್ಷಣ ತೆರೆಯಿರಿ", "ಫಾರ್ವರ್ಡ್ ಮಾಡಿ"],
-                answer: 0
-            }
-        ],
-        hi: [
-            {
-                question: "सबसे सुरक्षित कदम क्या है?",
-                options: ["आधिकारिक स्रोत से जाँचें", "हर संदेश पर भरोसा करें", "निजी जानकारी साझा करें"],
-                answer: 0
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "Where should you find a customer-care number?",
+                "kn": "ಗ್ರಾಹಕ ಸೇವೆಯ ಸಂಖ್ಯೆಯನ್ನು ಎಲ್ಲಿಂದ ಪಡೆಯಬೇಕು?",
+                "hi": "ग्राहक सेवा का नंबर कहाँ से लेना चाहिए?"
             },
-            {
-                question: "क्या अजनबियों के साथ गोपनीय जानकारी साझा करनी चाहिए?",
-                options: ["हाँ", "नहीं", "जब भी वे माँगें"],
-                answer: 1
+            "options": {
+                "en": [
+                    "In a random message",
+                    "On the official website or app",
+                    "In an unknown social-media comment"
+                ],
+                "kn": [
+                    "ಯಾದೃಚ್ಛಿಕ ಸಂದೇಶದಿಂದ",
+                    "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆಪ್‌ನಿಂದ",
+                    "ಅಪರಿಚಿತ ಸಾಮಾಜಿಕ ಜಾಲತಾಣದ ಕಾಮೆಂಟ್‌ನಿಂದ"
+                ],
+                "hi": [
+                    "किसी अनजान संदेश से",
+                    "आधिकारिक वेबसाइट या ऐप से",
+                    "अनजान सोशल मीडिया टिप्पणी से"
+                ]
             },
-            {
-                question: "यदि कुछ संदिग्ध लगे तो क्या करें?",
-                options: ["रुकें और जाँचें", "तुरंत क्लिक करें", "आगे भेजें"],
-                answer: 0
-            }
-        ]
-    };
+            "answer": 1
+        }
+    ],
+    "4": [
+        {
+            "question": {
+                "en": "An SMS says your bank account will be blocked and asks you to click a link. What should you do?",
+                "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತದೆ ಎಂದು SMS ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಲು ಹೇಳಿದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "SMS में बैंक खाता बंद होने की बात कहकर लिंक पर क्लिक करने को कहा जाए तो क्या करें?"
+            },
+            "options": {
+                "en": [
+                    "Click quickly",
+                    "Do not click; check with the bank using official contact details",
+                    "Forward it to friends"
+                ],
+                "kn": [
+                    "ತಕ್ಷಣ ಕ್ಲಿಕ್ ಮಾಡಿ",
+                    "ಕ್ಲಿಕ್ ಮಾಡದೆ ಅಧಿಕೃತ ಸಂಪರ್ಕದ ಮೂಲಕ ಬ್ಯಾಂಕ್‌ನೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ",
+                    "ಸ್ನೇಹಿತರಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ"
+                ],
+                "hi": [
+                    "तुरंत क्लिक करें",
+                    "क्लिक न करें; आधिकारिक संपर्क से बैंक से जाँचें",
+                    "दोस्तों को भेजें"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "What is a common warning sign of a phishing link?",
+                "kn": "ಫಿಶಿಂಗ್ ಲಿಂಕ್‌ನ ಸಾಮಾನ್ಯ ಎಚ್ಚರಿಕೆ ಸೂಚನೆ ಯಾವುದು?",
+                "hi": "फ़िशिंग लिंक का सामान्य चेतावनी संकेत क्या है?"
+            },
+            "options": {
+                "en": [
+                    "A misspelled or unfamiliar web address",
+                    "A website you typed yourself",
+                    "A saved bookmark"
+                ],
+                "kn": [
+                    "ತಪ್ಪು ಅಕ್ಷರಗಳಿರುವ ಅಥವಾ ಅಪರಿಚಿತ ವೆಬ್ ವಿಳಾಸ",
+                    "ನೀವೇ ನಮೂದಿಸಿದ ವೆಬ್‌ಸೈಟ್",
+                    "ಉಳಿಸಿದ ಬುಕ್‌ಮಾರ್ಕ್"
+                ],
+                "hi": [
+                    "गलत वर्तनी वाला या अनजान वेब पता",
+                    "आपके द्वारा टाइप की गई वेबसाइट",
+                    "सहेजा हुआ बुकमार्क"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "A suspicious page asks for your password. What is safest?",
+                "kn": "ಅನುಮಾನಾಸ್ಪದ ಪುಟ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳಿದರೆ ಸುರಕ್ಷಿತ ಕ್ರಮ ಯಾವುದು?",
+                "hi": "संदिग्ध पेज पासवर्ड माँगे तो सुरक्षित कदम क्या है?"
+            },
+            "options": {
+                "en": [
+                    "Enter it",
+                    "Close the page and verify the website",
+                    "Use the same password everywhere"
+                ],
+                "kn": [
+                    "ನಮೂದಿಸಿ",
+                    "ಪುಟ ಮುಚ್ಚಿ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಿ",
+                    "ಎಲ್ಲೆಡೆ ಒಂದೇ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ"
+                ],
+                "hi": [
+                    "पासवर्ड डालें",
+                    "पेज बंद करें और वेबसाइट जाँचें",
+                    "हर जगह एक ही पासवर्ड रखें"
+                ]
+            },
+            "answer": 1
+        }
+    ],
+    "5": [
+        {
+            "question": {
+                "en": "What should you do before forwarding a news message?",
+                "kn": "ಸುದ್ದಿ ಸಂದೇಶವನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡುವ ಮೊದಲು ಏನು ಮಾಡಬೇಕು?",
+                "hi": "समाचार संदेश आगे भेजने से पहले क्या करना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Check it with reliable sources",
+                    "Forward it immediately",
+                    "Trust the number of forwards"
+                ],
+                "kn": [
+                    "ವಿಶ್ವಾಸಾರ್ಹ ಮೂಲಗಳಿಂದ ಪರಿಶೀಲಿಸಿ",
+                    "ತಕ್ಷಣ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ",
+                    "ಎಷ್ಟು ಬಾರಿ ಫಾರ್ವರ್ಡ್ ಆಗಿದೆ ಎಂದು ನಂಬಿ"
+                ],
+                "hi": [
+                    "विश्वसनीय स्रोतों से जाँचें",
+                    "तुरंत भेजें",
+                    "फॉरवर्ड की संख्या पर भरोसा करें"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "An old photo is shared as if it happened today. What should you check?",
+                "kn": "ಹಳೆಯ ಫೋಟೋವನ್ನು ಇಂದಿನ ಘಟನೆ ಎಂದು ಹಂಚಿದರೆ ಏನು ಪರಿಶೀಲಿಸಬೇಕು?",
+                "hi": "पुरानी तस्वीर को आज की घटना बताकर साझा किया जाए तो क्या जाँचें?"
+            },
+            "options": {
+                "en": [
+                    "Its original date and context",
+                    "Only the caption",
+                    "How emotional it looks"
+                ],
+                "kn": [
+                    "ಅದರ ಮೂಲ ದಿನಾಂಕ ಮತ್ತು ಸಂದರ್ಭ",
+                    "ಕೇವಲ ಶೀರ್ಷಿಕೆ",
+                    "ಅದು ಎಷ್ಟು ಭಾವನಾತ್ಮಕವಾಗಿದೆ"
+                ],
+                "hi": [
+                    "उसकी मूल तारीख और संदर्भ",
+                    "केवल कैप्शन",
+                    "वह कितनी भावुक लगती है"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "If a forwarded claim cannot be verified, what should you do?",
+                "kn": "ಫಾರ್ವರ್ಡ್ ಮಾಡಿದ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "फॉरवर्ड किए गए दावे की पुष्टि न हो सके तो क्या करें?"
+            },
+            "options": {
+                "en": [
+                    "Share it anyway",
+                    "Avoid forwarding it",
+                    "Add your own guess"
+                ],
+                "kn": [
+                    "ಆದರೂ ಹಂಚಿಕೊಳ್ಳಿ",
+                    "ಅದನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡಬೇಡಿ",
+                    "ನಿಮ್ಮ ಊಹೆಯನ್ನು ಸೇರಿಸಿ"
+                ],
+                "hi": [
+                    "फिर भी साझा करें",
+                    "उसे आगे न भेजें",
+                    "अपना अनुमान जोड़ें"
+                ]
+            },
+            "answer": 1
+        }
+    ],
+    "6": [
+        {
+            "question": {
+                "en": "Why should you review app permissions?",
+                "kn": "ಆಪ್ ಅನುಮತಿಗಳನ್ನು ಏಕೆ ಪರಿಶೀಲಿಸಬೇಕು?",
+                "hi": "ऐप की अनुमतियाँ क्यों जाँचनी चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "To limit access to information an app does not need",
+                    "To make every app access everything",
+                    "It is never useful"
+                ],
+                "kn": [
+                    "ಆಪ್‌ಗೆ ಅಗತ್ಯವಿಲ್ಲದ ಮಾಹಿತಿಗೆ ಪ್ರವೇಶವನ್ನು ಕಡಿಮೆ ಮಾಡಲು",
+                    "ಪ್ರತಿ ಆಪ್‌ಗೆ ಎಲ್ಲದರ ಪ್ರವೇಶ ನೀಡಲು",
+                    "ಇದು ಎಂದಿಗೂ ಉಪಯುಕ್ತವಲ್ಲ"
+                ],
+                "hi": [
+                    "अनावश्यक जानकारी तक पहुँच सीमित करने के लिए",
+                    "हर ऐप को सब कुछ देने के लिए",
+                    "यह कभी उपयोगी नहीं"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "A calculator app asks for access to your contacts. What should you do?",
+                "kn": "ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಆಪ್ ಸಂಪರ್ಕಗಳ ಅನುಮತಿ ಕೇಳಿದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "कैलकुलेटर ऐप संपर्कों की अनुमति माँगे तो क्या करें?"
+            },
+            "options": {
+                "en": [
+                    "Allow without checking",
+                    "Question why it needs that access",
+                    "Share more permissions"
+                ],
+                "kn": [
+                    "ಪರಿಶೀಲಿಸದೆ ಅನುಮತಿಸಿ",
+                    "ಅದಕ್ಕೆ ಆ ಅನುಮತಿ ಏಕೆ ಬೇಕು ಎಂದು ಪರಿಶೀಲಿಸಿ",
+                    "ಇನ್ನಷ್ಟು ಅನುಮತಿಗಳನ್ನು ನೀಡಿ"
+                ],
+                "hi": [
+                    "बिना जाँचे अनुमति दें",
+                    "जाँचें कि उसे इसकी ज़रूरत क्यों है",
+                    "और अनुमतियाँ दें"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "If your phone is lost, what should you do?",
+                "kn": "ಫೋನ್ ಕಳೆದುಹೋದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "फोन खो जाए तो क्या करना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Tell a trusted adult/person and contact your mobile provider to secure the SIM",
+                    "Share your passwords publicly",
+                    "Ignore it"
+                ],
+                "kn": [
+                    "ವಿಶ್ವಾಸಾರ್ಹ ವ್ಯಕ್ತಿಗೆ ತಿಳಿಸಿ SIM ಸುರಕ್ಷತೆಗೆ ಮೊಬೈಲ್ ಸೇವಾ ಪೂರೈಕೆದಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ",
+                    "ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ",
+                    "ನಿರ್ಲಕ್ಷಿಸಿ"
+                ],
+                "hi": [
+                    "विश्वसनीय व्यक्ति को बताएँ और SIM सुरक्षित करने के लिए सेवा प्रदाता से संपर्क करें",
+                    "पासवर्ड सार्वजनिक करें",
+                    "अनदेखा करें"
+                ]
+            },
+            "answer": 0
+        }
+    ],
+    "7": [
+        {
+            "question": {
+                "en": "How can you identify a genuine government service website?",
+                "kn": "ನಿಜವಾದ ಸರ್ಕಾರಿ ಸೇವಾ ವೆಬ್‌ಸೈಟ್ ಅನ್ನು ಹೇಗೆ ಗುರುತಿಸಬಹುದು?",
+                "hi": "असली सरकारी सेवा वेबसाइट कैसे पहचानें?"
+            },
+            "options": {
+                "en": [
+                    "Check the official government domain and trusted sources",
+                    "Use any sponsored link",
+                    "Trust a forwarded URL"
+                ],
+                "kn": [
+                    "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಡೊಮೇನ್ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ ಮೂಲಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+                    "ಯಾವುದೇ ಜಾಹೀರಾತಿನ ಲಿಂಕ್ ಬಳಸಿ",
+                    "ಫಾರ್ವರ್ಡ್ ಮಾಡಿದ URL ನಂಬಿ"
+                ],
+                "hi": [
+                    "आधिकारिक सरकारी डोमेन और विश्वसनीय स्रोत जाँचें",
+                    "कोई भी विज्ञापन लिंक खोलें",
+                    "फॉरवर्ड URL पर भरोसा करें"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "What is DigiLocker commonly used for?",
+                "kn": "DigiLocker ಅನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಯಾವುದಕ್ಕಾಗಿ ಬಳಸುತ್ತಾರೆ?",
+                "hi": "DigiLocker का उपयोग आमतौर पर किसलिए होता है?"
+            },
+            "options": {
+                "en": [
+                    "Accessing and storing digital documents",
+                    "Sending money to strangers",
+                    "Making social-media posts"
+                ],
+                "kn": [
+                    "ಡಿಜಿಟಲ್ ದಾಖಲೆಗಳನ್ನು ಪಡೆಯಲು ಮತ್ತು ಸಂಗ್ರಹಿಸಲು",
+                    "ಅಪರಿಚಿತರಿಗೆ ಹಣ ಕಳುಹಿಸಲು",
+                    "ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ಪೋಸ್ಟ್ ಮಾಡಲು"
+                ],
+                "hi": [
+                    "डिजिटल दस्तावेज़ देखने और सुरक्षित रखने के लिए",
+                    "अजनबियों को पैसे भेजने के लिए",
+                    "सोशल मीडिया पोस्ट बनाने के लिए"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "In a practice lesson, should you enter your real Aadhaar number or OTP?",
+                "kn": "ಅಭ್ಯಾಸ ಪಾಠದಲ್ಲಿ ನಿಜವಾದ ಆಧಾರ್ ಸಂಖ್ಯೆ ಅಥವಾ OTP ನಮೂದಿಸಬೇಕೇ?",
+                "hi": "अभ्यास पाठ में असली आधार नंबर या OTP डालना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Yes, if asked",
+                    "No; use only demonstration data",
+                    "Share it with classmates"
+                ],
+                "kn": [
+                    "ಕೇಳಿದರೆ ಹೌದು",
+                    "ಬೇಡ; ಮಾದರಿ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಬಳಸಿ",
+                    "ಸಹಪಾಠಿಗಳೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"
+                ],
+                "hi": [
+                    "हाँ, अगर माँगा जाए",
+                    "नहीं; केवल डेमो जानकारी इस्तेमाल करें",
+                    "सहपाठियों से साझा करें"
+                ]
+            },
+            "answer": 1
+        }
+    ],
+    "8": [
+        {
+            "question": {
+                "en": "What should you do after using voice typing?",
+                "kn": "ಧ್ವನಿ ಟೈಪಿಂಗ್ ಬಳಸಿದ ನಂತರ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "वॉइस टाइपिंग के बाद क्या करना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Review the text before sending",
+                    "Send without checking",
+                    "Assume every word is correct"
+                ],
+                "kn": [
+                    "ಕಳುಹಿಸುವ ಮೊದಲು ಪಠ್ಯ ಪರಿಶೀಲಿಸಿ",
+                    "ಪರಿಶೀಲಿಸದೆ ಕಳುಹಿಸಿ",
+                    "ಎಲ್ಲ ಪದಗಳು ಸರಿಯಾಗಿವೆ ಎಂದು ಊಹಿಸಿ"
+                ],
+                "hi": [
+                    "भेजने से पहले लिखे पाठ को जाँचें",
+                    "बिना जाँचे भेजें",
+                    "मान लें कि हर शब्द सही है"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "Which information should you avoid speaking aloud to a voice assistant?",
+                "kn": "ಧ್ವನಿ ಸಹಾಯಕನಿಗೆ ಯಾವ ಮಾಹಿತಿಯನ್ನು ಹೇಳಬಾರದು?",
+                "hi": "वॉइस असिस्टेंट को कौन-सी जानकारी बोलने से बचना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "A weather question",
+                    "A password or PIN",
+                    "A general reminder"
+                ],
+                "kn": [
+                    "ಹವಾಮಾನ ಪ್ರಶ್ನೆ",
+                    "ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ PIN",
+                    "ಸಾಮಾನ್ಯ ನೆನಪಿನ ಸೂಚನೆ"
+                ],
+                "hi": [
+                    "मौसम का सवाल",
+                    "पासवर्ड या PIN",
+                    "सामान्य रिमाइंडर"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "What is a useful task for a digital assistant?",
+                "kn": "ಡಿಜಿಟಲ್ ಸಹಾಯಕನ ಉಪಯುಕ್ತ ಕೆಲಸ ಯಾವುದು?",
+                "hi": "डिजिटल असिस्टेंट का उपयोगी काम क्या है?"
+            },
+            "options": {
+                "en": [
+                    "Setting a reminder",
+                    "Sharing your PIN",
+                    "Approving unknown payments"
+                ],
+                "kn": [
+                    "ನೆನಪಿನ ಸೂಚನೆ ಹೊಂದಿಸುವುದು",
+                    "ನಿಮ್ಮ PIN ಹಂಚಿಕೊಳ್ಳುವುದು",
+                    "ಅಪರಿಚಿತ ಪಾವತಿಗಳನ್ನು ಅನುಮೋದಿಸುವುದು"
+                ],
+                "hi": [
+                    "रिमाइंडर लगाना",
+                    "अपना PIN साझा करना",
+                    "अनजान भुगतान मंज़ूर करना"
+                ]
+            },
+            "answer": 0
+        }
+    ],
+    "9": [
+        {
+            "question": {
+                "en": "Where should you obtain your bank statement?",
+                "kn": "ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಅನ್ನು ಎಲ್ಲಿಂದ ಪಡೆಯಬೇಕು?",
+                "hi": "बैंक स्टेटमेंट कहाँ से लेना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Through the official bank app, website or branch",
+                    "From an unknown link",
+                    "From a stranger"
+                ],
+                "kn": [
+                    "ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಆಪ್, ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಶಾಖೆಯಿಂದ",
+                    "ಅಪರಿಚಿತ ಲಿಂಕ್‌ನಿಂದ",
+                    "ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯಿಂದ"
+                ],
+                "hi": [
+                    "आधिकारिक बैंक ऐप, वेबसाइट या शाखा से",
+                    "अनजान लिंक से",
+                    "किसी अजनबी से"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "A stranger at an ATM offers to help and asks for your PIN. What should you do?",
+                "kn": "ATM ನಲ್ಲಿ ಅಪರಿಚಿತರು ಸಹಾಯ ಮಾಡುವುದಾಗಿ ಹೇಳಿ PIN ಕೇಳಿದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "ATM पर कोई अजनबी मदद के नाम पर PIN माँगे तो क्या करें?"
+            },
+            "options": {
+                "en": [
+                    "Tell them the PIN",
+                    "Decline and keep your PIN private",
+                    "Hand over your card"
+                ],
+                "kn": [
+                    "PIN ಹೇಳಿ",
+                    "ನಿರಾಕರಿಸಿ PIN ರಹಸ್ಯವಾಗಿಡಿ",
+                    "ಕಾರ್ಡ್ ನೀಡಿ"
+                ],
+                "hi": [
+                    "PIN बता दें",
+                    "मना करें और PIN गोपनीय रखें",
+                    "कार्ड दे दें"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "What should you do if you notice an unknown transaction?",
+                "kn": "ಅಪರಿಚಿತ ವಹಿವಾಟು ಕಂಡುಬಂದರೆ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "अनजान लेन-देन दिखे तो क्या करें?"
+            },
+            "options": {
+                "en": [
+                    "Ignore it",
+                    "Contact your bank through official channels promptly",
+                    "Share your PIN online"
+                ],
+                "kn": [
+                    "ನಿರ್ಲಕ್ಷಿಸಿ",
+                    "ತಕ್ಷಣ ಅಧಿಕೃತ ಮಾರ್ಗದ ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸಂಪರ್ಕಿಸಿ",
+                    "PIN ಅನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ"
+                ],
+                "hi": [
+                    "अनदेखा करें",
+                    "जल्दी आधिकारिक माध्यम से बैंक से संपर्क करें",
+                    "PIN ऑनलाइन साझा करें"
+                ]
+            },
+            "answer": 1
+        }
+    ],
+    "10": [
+        {
+            "question": {
+                "en": "What is useful to prepare before an online doctor consultation?",
+                "kn": "ಆನ್‌ಲೈನ್ ವೈದ್ಯರ ಸಮಾಲೋಚನೆಗೆ ಮೊದಲು ಏನು ಸಿದ್ಧಪಡಿಸಬೇಕು?",
+                "hi": "ऑनलाइन डॉक्टर परामर्श से पहले क्या तैयार करें?"
+            },
+            "options": {
+                "en": [
+                    "Your symptoms and questions",
+                    "Your bank PIN",
+                    "A stranger's password"
+                ],
+                "kn": [
+                    "ನಿಮ್ಮ ಲಕ್ಷಣಗಳು ಮತ್ತು ಪ್ರಶ್ನೆಗಳು",
+                    "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ PIN",
+                    "ಅಪರಿಚಿತರ ಪಾಸ್‌ವರ್ಡ್"
+                ],
+                "hi": [
+                    "अपने लक्षण और सवाल",
+                    "अपना बैंक PIN",
+                    "किसी अजनबी का पासवर्ड"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "When should you share medical reports online?",
+                "kn": "ವೈದ್ಯಕೀಯ ವರದಿಗಳನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಯಾವಾಗ ಹಂಚಿಕೊಳ್ಳಬೇಕು?",
+                "hi": "ऑनलाइन मेडिकल रिपोर्ट कब साझा करनी चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "With any person who asks",
+                    "Only through a verified healthcare service when needed",
+                    "In a public comment"
+                ],
+                "kn": [
+                    "ಕೇಳುವ ಯಾರೊಂದಿಗಾದರೂ",
+                    "ಅಗತ್ಯವಿದ್ದಾಗ ಪರಿಶೀಲಿತ ಆರೋಗ್ಯ ಸೇವೆಯ ಮೂಲಕ ಮಾತ್ರ",
+                    "ಸಾರ್ವಜನಿಕ ಕಾಮೆಂಟ್‌ನಲ್ಲಿ"
+                ],
+                "hi": [
+                    "माँगने वाले किसी भी व्यक्ति से",
+                    "ज़रूरत पर केवल सत्यापित स्वास्थ्य सेवा के माध्यम से",
+                    "सार्वजनिक टिप्पणी में"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "What should you do in a medical emergency?",
+                "kn": "ವೈದ್ಯಕೀಯ ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ ಏನು ಮಾಡಬೇಕು?",
+                "hi": "चिकित्सकीय आपात स्थिति में क्या करना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Wait for an online appointment",
+                    "Seek immediate local emergency medical help",
+                    "Send a message to an unknown account"
+                ],
+                "kn": [
+                    "ಆನ್‌ಲೈನ್ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಾಗಿ ಕಾಯಿರಿ",
+                    "ತಕ್ಷಣ ಸ್ಥಳೀಯ ತುರ್ತು ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ",
+                    "ಅಪರಿಚಿತ ಖಾತೆಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ"
+                ],
+                "hi": [
+                    "ऑनलाइन अपॉइंटमेंट का इंतज़ार करें",
+                    "तुरंत स्थानीय आपात चिकित्सा सहायता लें",
+                    "अनजान खाते को संदेश भेजें"
+                ]
+            },
+            "answer": 1
+        }
+    ],
+    "11": [
+        {
+            "question": {
+                "en": "Who should be able to see your profile photo?",
+                "kn": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಫೋಟೋವನ್ನು ಯಾರು ನೋಡಬೇಕು?",
+                "hi": "आपकी प्रोफ़ाइल फोटो किसे दिखनी चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Everyone by default",
+                    "Only the audience you choose in privacy settings",
+                    "Unknown callers only"
+                ],
+                "kn": [
+                    "ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಎಲ್ಲರೂ",
+                    "ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದವರು ಮಾತ್ರ",
+                    "ಅಪರಿಚಿತ ಕರೆ ಮಾಡುವವರು ಮಾತ್ರ"
+                ],
+                "hi": [
+                    "डिफ़ॉल्ट रूप से सभी को",
+                    "गोपनीयता सेटिंग में चुने गए लोगों को ही",
+                    "केवल अनजान कॉल करने वालों को"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "What can you do about a suspicious WhatsApp contact?",
+                "kn": "ಅನುಮಾನಾಸ್ಪದ WhatsApp ಸಂಪರ್ಕದ ಬಗ್ಗೆ ಏನು ಮಾಡಬಹುದು?",
+                "hi": "संदिग्ध WhatsApp संपर्क के साथ क्या कर सकते हैं?"
+            },
+            "options": {
+                "en": [
+                    "Share private details",
+                    "Block and report the contact",
+                    "Send them your verification code"
+                ],
+                "kn": [
+                    "ಖಾಸಗಿ ವಿವರ ಹಂಚಿಕೊಳ್ಳಿ",
+                    "ಸಂಪರ್ಕವನ್ನು ನಿರ್ಬಂಧಿಸಿ ಮತ್ತು ವರದಿ ಮಾಡಿ",
+                    "ಪರಿಶೀಲನಾ ಕೋಡ್ ಕಳುಹಿಸಿ"
+                ],
+                "hi": [
+                    "निजी जानकारी साझा करें",
+                    "संपर्क को ब्लॉक और रिपोर्ट करें",
+                    "सत्यापन कोड भेजें"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "Which setting helps control who sees your personal information?",
+                "kn": "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಯಾರು ನೋಡಬಹುದು ಎಂಬುದನ್ನು ಯಾವ ಸೆಟ್ಟಿಂಗ್ ನಿಯಂತ್ರಿಸುತ್ತದೆ?",
+                "hi": "आपकी निजी जानकारी कौन देख सकता है, यह कौन-सी सेटिंग नियंत्रित करती है?"
+            },
+            "options": {
+                "en": [
+                    "Privacy settings",
+                    "Screen brightness",
+                    "Ringtone volume"
+                ],
+                "kn": [
+                    "ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+                    "ಪರದೆ ಬೆಳಕು",
+                    "ರಿಂಗ್‌ಟೋನ್ ಧ್ವನಿ"
+                ],
+                "hi": [
+                    "गोपनीयता सेटिंग्स",
+                    "स्क्रीन की चमक",
+                    "रिंगटोन की आवाज़"
+                ]
+            },
+            "answer": 0
+        }
+    ],
+    "12": [
+        {
+            "question": {
+                "en": "If you suspect a digital payment scam, what should you do first?",
+                "kn": "ಡಿಜಿಟಲ್ ಪಾವತಿ ವಂಚನೆ ಎಂದು ಅನುಮಾನಿಸಿದರೆ ಮೊದಲು ಏನು ಮಾಡಬೇಕು?",
+                "hi": "डिजिटल भुगतान धोखाधड़ी का संदेह हो तो पहले क्या करें?"
+            },
+            "options": {
+                "en": [
+                    "Stop communicating and verify through official channels",
+                    "Send more money",
+                    "Share another OTP"
+                ],
+                "kn": [
+                    "ಸಂಪರ್ಕ ನಿಲ್ಲಿಸಿ ಅಧಿಕೃತ ಮಾರ್ಗದಿಂದ ಪರಿಶೀಲಿಸಿ",
+                    "ಇನ್ನಷ್ಟು ಹಣ ಕಳುಹಿಸಿ",
+                    "ಮತ್ತೊಂದು OTP ಹಂಚಿಕೊಳ್ಳಿ"
+                ],
+                "hi": [
+                    "बातचीत रोकें और आधिकारिक माध्यम से जाँचें",
+                    "और पैसे भेजें",
+                    "दूसरा OTP साझा करें"
+                ]
+            },
+            "answer": 0
+        },
+        {
+            "question": {
+                "en": "Which information must never be shared with others?",
+                "kn": "ಯಾವ ಮಾಹಿತಿಯನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬಾರದು?",
+                "hi": "कौन-सी जानकारी किसी से साझा नहीं करनी चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "A public website address",
+                    "Your password, PIN or OTP",
+                    "A general safety tip"
+                ],
+                "kn": [
+                    "ಸಾರ್ವಜನಿಕ ವೆಬ್‌ಸೈಟ್ ವಿಳಾಸ",
+                    "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್, PIN ಅಥವಾ OTP",
+                    "ಸಾಮಾನ್ಯ ಸುರಕ್ಷತಾ ಸಲಹೆ"
+                ],
+                "hi": [
+                    "सार्वजनिक वेबसाइट पता",
+                    "आपका पासवर्ड, PIN या OTP",
+                    "सामान्य सुरक्षा सुझाव"
+                ]
+            },
+            "answer": 1
+        },
+        {
+            "question": {
+                "en": "What should you do before sharing information with others?",
+                "kn": "ಮಾಹಿತಿಯನ್ನು ಇತರರೊಂದಿಗೆ ಹಂಚುವ ಮೊದಲು ಏನು ಮಾಡಬೇಕು?",
+                "hi": "जानकारी साझा करने से पहले क्या करना चाहिए?"
+            },
+            "options": {
+                "en": [
+                    "Verify that it is accurate and from a reliable source",
+                    "Forward it without reading",
+                    "Trust every viral post"
+                ],
+                "kn": [
+                    "ಅದು ಸರಿಯಾಗಿದೆಯೇ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ ಮೂಲದ್ದೇ ಎಂದು ಪರಿಶೀಲಿಸಿ",
+                    "ಓದದೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ",
+                    "ಪ್ರತಿ ವೈರಲ್ ಪೋಸ್ಟ್ ನಂಬಿ"
+                ],
+                "hi": [
+                    "जाँचें कि वह सही और विश्वसनीय स्रोत से है",
+                    "बिना पढ़े आगे भेजें",
+                    "हर वायरल पोस्ट पर भरोसा करें"
+                ]
+            },
+            "answer": 0
+        }
+    ]
+};
+
+    function buildLocalizedQuestions(questionSet) {
+        return questionSet.map(item => ({
+            question: item.question,
+            options: item.options,
+            answer: item.answer
+        }));
+    }
 
     const genericExamples = {
         en: "A person receives a suspicious message asking for private information. The safe response is to stop, avoid replying and verify through an official source.",
@@ -528,21 +1255,7 @@
             },
             keyPoints: genericPoints,
             example: genericExamples,
-            questions: [
-                ...genericQuestions.en.map((q, i) => ({
-                    question: {
-                        en: q.question,
-                        kn: genericQuestions.kn[i].question,
-                        hi: genericQuestions.hi[i].question
-                    },
-                    options: {
-                        en: q.options,
-                        kn: genericQuestions.kn[i].options,
-                        hi: genericQuestions.hi[i].options
-                    },
-                    answer: q.answer
-                }))
-            ]
+            questions: buildLocalizedQuestions(lessonQuizQuestions[id])
         });
     });
 
